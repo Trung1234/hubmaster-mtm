@@ -1,0 +1,13 @@
+- Game Master base URL: https://masterthemachine.tech
+- Team ID: HUB
+- Username to login: HUB_digital_cuder
+- Password to login: 2LL*lb^^
+- Team's API Key: gm_live_e2af07de_KQdJ3dPUNTgwo8d0qi0az3qtBZU00ihu
+- Documents, Installer and other resources: https://masterthemachine.tech/docs
+- Team Repo to submit work for all matches: https://github.com/lqdung863/mtm-hub .
+ 
+ 
+
+http://127.0.0.1:54321/AHKOESPV/round01
+https://masterthemachine.tech/practice-match-control
+https://masterthemachine.tech/spectator/46G6USM6

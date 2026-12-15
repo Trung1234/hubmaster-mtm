@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB Finals Slide Brainstorm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+/* VOICE: a working brief for the team, frank and dense, written to be cut down into slides and rehearsed for Q&A.
+   IDEA: a medicine box label: each strength is a compartment listing what it does, why, the proof inside the box and the side effects.
+   PICTURE: HUB's score curve over 16 graded matches beside the jury's weight bars, then the improvement loop drawn as a cycle.
+   COLOUR and TYPE: white, emerald blocks, pale pink accent block, black ink; Schibsted Grotesk 800 and 400.
+   LAYOUT: rectangles cut like a box: hero, loop, strength compartments in two columns, proof shelf, outline, Q&A, future. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e8f3ee);--mut:light-dark(#4a5a53,#9fb5aa);
+--em:light-dark(#00a86b,#1fc98a);--emi:light-dark(#ffffff,#03110b);--pk:light-dark(#ffd6e0,#4a2430);--pki:light-dark(#3a0f1c,#ffe3ea);
+--line:light-dark(#d5e2dc,#1c3a2d);--card:light-dark(#f4faf7,#0a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:72ch}.mut{color:var(--mut)}.s{font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.box{border:2px solid var(--ink);border-radius:6px;padding:20px}
+.em{background:var(--em);color:var(--emi);border-color:var(--em)}.pk{background:var(--pk);color:var(--pki);border-color:var(--pk)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpi b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.05}.kpi{padding:14px}
+.w{display:grid;gap:10px;margin-top:12px}.wr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.bar{height:14px;background:var(--emi);border-radius:2px}.wr span:last-child{text-align:right;font-weight:800}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-block:12px}.nav a{flex:none;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px}
+.nav a:hover{border-color:var(--em)}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;counter-reset:st}
+.loop div{background:var(--card);border-radius:6px;padding:14px;position:relative}.loop b{display:block;margin-bottom:4px}
+.loop div::before{counter-increment:st;content:counter(st);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--em);color:var(--emi);font-weight:800;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{border:2px solid var(--ink);border-radius:6px;display:grid;grid-template-rows:auto 1fr}
+.card.star{border-color:var(--em)}
+.card header{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:16px 18px;border-bottom:2px solid var(--ink)}
+.card.star header{background:var(--em);color:var(--emi);border-color:var(--em)}
+.card input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
+.card dl{margin:0;padding:6px 18px 16px;display:grid;gap:0}
+.card dt{font-size:13.5px;font-weight:600;color:var(--mut);margin-top:10px}.card dd{margin:2px 0 0}
+.card dd.q{background:var(--pk);color:var(--pki);padding:10px 12px;border-radius:6px;margin-top:4px}
+.card ul{margin:2px 0 0;padding-left:18px}.card li{margin:2px 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--pk);color:var(--pki);margin:4px 4px 0 0}
+.card.star .tag{background:var(--emi);color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mut)}td.n{text-align:right;white-space:nowrap;font-weight:600}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.qa div{background:var(--card);padding:14px;border-radius:6px}
+.qa b{display:block;margin-bottom:4px}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media(max-width:900px){.hero,.grid2,.qa{grid-template-columns:minmax(0,1fr)}.kpis,.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.loop{grid-template-columns:minmax(0,1fr)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band"><div class="wrap">
+<p class="mut s">Đội HUB, chung kết MTM 2026. Bản nháp để duyệt nội dung slide. Số liệu lấy từ pack 2.0.90, notes/MATCH-HISTORY.md và state của các trận luyện tập (cập nhật 4/12/2026).</p>
+<h1 style="margin-top:10px">Mỗi điểm bị trừ trở thành một test đỏ, và mỗi test thành một luật của harness</h1>
+<p style="margin-top:12px">Thông điệp chính: HUB không thắng nhờ prompt hay hơn. HUB có một harness tự vận hành, học sau mỗi trận, giao phần chắc chắn cho code tất định và chỉ để LLM làm phần cần suy nghĩ. Mọi luật đều có test chứng minh trước khi ra trận.</p>
+<div class="hero">
+ <div class="box"><h3>Điểm thi đấu qua 18 trận có chấm (pack 2.0.64 → 2.0.88)</h3>
+  <div class="fig" role="img" aria-label="Biểu đồ điểm theo trận, từ 832 ở trận chính thức lên 983 và 952 ở các trận gần nhất"><svg id="s"></svg></div>
+  <p class="s mut">Chấm hồng là trận chính thức 46G6USM6 (hạng 1; BTC công bố 832, màn hình spectator hiện 842). Bốn bộ đề khác nhau: mtm-hub (Next.js + Prisma), ngân hàng, PSCR2A (Python + Django Oscar), Vendure (monorepo NestJS).</p></div>
+ <div class="box em"><h3>BGK chấm gì (trọng số)</h3>
+  <div class="w" id="weights"></div>
+  <p class="s" style="margin-top:14px">Tiêu chí 1 chiếm 35%: với mỗi lựa chọn phải nói được <b>vì sao, đánh đổi gì, giới hạn ở đâu</b>. Mỗi thẻ bên dưới có đủ ba ý đó.</p></div>
+</div>
+<div class="kpis">
+ <div class="box kpi pk"><b>832 · hạng 1</b><span class="s">Trận chính thức (số BTC công bố; spectator hiện 842): 17/17 ticket nộp trước phút 30, không can thiệp tay</span></div>
+ <div class="box kpi"><b>251 vs 441</b><span class="s">Credit của HUB so với đội hạng 2 trong cùng trận chính thức</span></div>
+ <div class="box kpi"><b>926</b><span class="s">Trung bình 6 trận gần nhất (875–983); đề ngân hàng từng đạt 1000/1000</span></div>
+ <div class="box kpi"><b>24/24</b><span class="s">Ticket nộp trước hạn ở R5LS5W8L và XP2E4OLL (948 và 983 điểm)</span></div>
+</div>
+</div></section>
+
+<nav class="band" style="padding-block:0"><div class="wrap nav">
+<a href="#loop">Vòng cải tiến</a><a href="#strengths">18 điểm mạnh</a><a href="#proof">Bằng chứng đính kèm</a><a href="#outline">Dàn bài 10 phút</a><a href="#qa">Câu hỏi xoáy</a><a href="#future">Chưa làm được → tương lai</a><a href="#fsoft">Đề xuất FSoft</a></div></nav>
+
+<section class="band" id="loop"><div class="wrap">
+<h2>Quy trình cải tiến harness sau mỗi trận</h2>
+<p class="mut" style="margin-top:8px">Đây là câu chuyện xuyên suốt và khác biệt nhất. Bằng chứng: hơn 35 trận được ghi lại, 90 bản vá có số hiệu, các khối test từ 2.0.80 trở đi mang tên trận đã gây ra lỗi.</p>
+<div class="loop">
+ <div><b>Dự đoán trước khi chấm</b>Trong trận chỉ quan sát, không chạm máy. Đọc log và dự đoán điểm từng ticket ngay lúc nộp. Dự đoán lệch chính là chỗ mình chưa hiểu.</div>
+ <div><b>Đọc dấu vết của Grader</b>Trên spectator: bài nộp, điểm từng case và timeline từng agent kèm credit và thời gian. So với dự đoán.</div>
+ <div><b>Tìm nguyên nhân gốc</b>Lần ngược tới dòng code, file state hay câu trong brief. Có dự đoán sai thì ghi lại; ví dụ CR-07 đã bị sửa nhầm hướng một lần.</div>
+ <div><b>Lọc theo tính tổng quát</b>Hỏi: luật này có giúp một đề chưa từng gặp không? Không thì bỏ. Luật đạt được viết vào PRINCIPLES.md, không gắn với nghiệp vụ nào.</div>
+ <div><b>Test đỏ trước</b>Viết test reliability tái hiện đúng tình huống mất điểm, chạy thấy đỏ rồi mới sửa helper, tool hoặc skill.</div>
+ <div><b>Chạy lại mọi bộ test</b>Reliability, smoke (Game Master giả), oracle, tools. Phải xanh hết thì mới cài vào máy thi bằng install.ps1.</div>
+ <div><b>Ghi lại</b>MATCH-HISTORY ghi điểm, credit, thời gian và nguyên nhân từng điểm mất. README có changelog theo phiên bản.</div>
+ <div><b>Trận sau kiểm chứng</b>Đề PSCR2A: 784 → 760 → 908 → 875 → 948 → 921 → 952. Đề ngân hàng 14 ticket: 808 → 876 → 875 → 983.</div>
+</div></div></section>
+
+<section class="band" id="strengths" style="padding-top:0"><div class="wrap">
+<h2>18 điểm mạnh, mỗi điểm kèm bằng chứng và câu hỏi xoáy</h2>
+<p class="mut" style="margin-top:8px">Thẻ viền xanh là điểm nên lên slide. Ô đánh dấu được lưu trong trình duyệt này để nhóm lọc dần.</p>
+<div class="grid2" id="cards"></div>
+</div></section>
+
+<section class="band" id="proof" style="background:var(--card)"><div class="wrap">
+<h2>Bằng chứng tin được mà không cần chờ trận thi</h2>
+<p class="mut" style="margin-top:8px">Mỗi bộ test là một hình hoặc một dòng có thể đính kèm vào slide hoặc phụ lục: ảnh chụp terminal báo OK, kèm số case.</p>
+<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Bộ kiểm chứng</th><th>Chứng minh điều gì</th><th>Quy mô</th><th>Cách đưa lên slide</th></tr></thead><tbody id="pt"></tbody></table></div>
+</div></section>
+
+<section class="band" id="outline"><div class="wrap">
+<h2>Dàn bài 10 phút: xếp 18 điểm mạnh vào khung 7 mục</h2>
+<p class="mut" style="margin-top:8px">Mỗi mục dùng 1–2 điểm mạnh làm điểm nhấn, các điểm còn lại chỉ nhắc một dòng và để dành cho phần hỏi đáp. Lúc người bấm giờ báo còn 2 phút, nhóm phải đang ở mục 6.</p>
+<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Khối</th><th>Giây</th><th>Người nói</th><th>Điểm nhấn</th><th>Nhắc nhanh</th><th>Hình trên slide</th></tr></thead><tbody id="tt"></tbody></table></div>
+</div></section>
+
+<section class="band" id="qa" style="background:var(--card)"><div class="wrap">
+<h2>Câu hỏi BGK có thể hỏi xoáy</h2>
+<p class="mut" style="margin-top:8px">Mỗi câu cần một người phụ trách tập trả lời trong 30 giây: câu trả lời thẳng, một con số, nói rõ giới hạn.</p>
+<div class="qa" id="qal"></div>
+</div></section>
+
+<section class="band" id="future"><div class="wrap">
+<h2>Điểm chưa làm được, chuyển thành hướng áp dụng cho dự án thực tế</h2>
+<p class="mut" style="margin-top:8px">Nói ra trước khi bị hỏi sẽ được điểm ở tiêu chí 5 (thẳng thắn về giới hạn), và mỗi giới hạn đi kèm một hướng làm tiếp.</p>
+<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Giới hạn hiện tại</th><th>Bằng chứng</th><th>Hướng trong dự án thật</th></tr></thead><tbody id="ft"></tbody></table></div>
+</div></section>
+
+<section class="band" id="fsoft" style="background:var(--card)"><div class="wrap">
+<h2>Đề xuất áp dụng vào FSoft (tiêu chí 20%)</h2>
+<p class="mut" style="margin-top:8px">BGK muốn thấy luồng: nhận yêu cầu → phân tích → code → test → review → bàn giao, tích hợp với công cụ đang có. Mỗi đề xuất có phạm vi pilot và KPI đo được.</p>
+<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Bước SDLC</th><th>Phần của HUB</th><th>Đề xuất pilot</th><th>KPI</th></tr></thead><tbody id="fs"></tbody></table></div>
+</div></section>
+
+<script>{
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M=[["46G6USM6","2.0.64",832,1],["8TXN1OBL","2.0.66",793],["JWIMPSKC","2.0.69",906],["J4YD65EN","2.0.70",784],["Z76GDXP0","2.0.73",760],["R06MZR7O","2.0.75",864],["LSFT6OZA","2.0.76",908],["SH094ZT4","2.0.77",951],["N5HIKL8W","2.0.78",875],["25V904LS","2.0.79",808],["3V7Z77XX","2.0.80",1000],["7BO0DW6S","2.0.80",900],["06ETTX09","2.0.81",876],["S4W3GI9L","2.0.82",875],["R5LS5W8L","2.0.85",948],["XP2E4OLL","2.0.85",983],["QDTIFBCI","2.0.86",921],["TRKNI2RL","2.0.88",952]];
+const W=[["Kỹ thuật & tư duy thiết kế",35],["Tính ứng dụng FSoft",20],["Tính thực tế",15],["Sáng tạo & khác biệt",15],["Trình bày & teamwork",15]];
+document.getElementById('weights').innerHTML=W.map(([n,v])=>`<div class="wr"><span>${n}</span><div class="bar" style="width:${v/35*100}%"></div><span>${v}%</span></div>`).join('');
+const s=document.getElementById('s');
+const draw=()=>{const w=s.clientWidth,h=s.clientHeight,l=40,r=12,t=14,b=w<520?20:34,lo=740,hi=1010,n=M.length;
+ const x=i=>l+i*(w-l-r)/(n-1),y=v=>t+(hi-v)*(h-t-b)/(hi-lo);
+ let g=[800,900,1000].map(v=>`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`).join('');
+ g+=`<polyline fill="none" stroke="var(--em)" stroke-width="2.5" points="${M.map((m,i)=>x(i)+','+y(m[2])).join(' ')}"/>`;
+ g+=M.map((m,i)=>`<circle cx="${x(i)}" cy="${y(m[2])}" r="${m[3]?7:4.5}" fill="${m[3]?'var(--pk)':'var(--em)'}" stroke="var(--ink)" stroke-width="${m[3]?2:0}"><title>${m[0]} · ${m[1]} · ${m[2]}</title></circle>`).join('');
+ g+=[[0,'832 chính thức'],[10,'1000'],[15,'983'],[n-1,'952']].map(([i,tx])=>`<text x="${Math.min(x(i),w-r-4)}" y="${y(M[i][2])-12}" text-anchor="${i==0?'start':i==n-1?'end':'middle'}" font-size="12.5" font-weight="600" fill="var(--ink)">${tx}</text>`).join('');
+ if(w>=520)g+=[0,8,n-1].map(i=>`<text x="${x(i)}" y="${h-10}" text-anchor="${i==0?'start':i==n-1?'end':'middle'}" font-size="12" fill="var(--mut)">${M[i][1]}</text>`).join('');
+ s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+// [title, star, framework sections, how (list), why/trade-off, evidence, proof file, hard question, answer]
+const C=[
+["Vòng cải tiến: điểm bị trừ → test đỏ → luật",1,"Mục 6, 7",
+ ["Dự đoán điểm từng ticket trong trận, so với dấu vết của Grader","Chỉ giữ luật giúp được đề chưa từng gặp","TDD: test reliability đỏ trước, sửa sau"],
+ "Tốn công phân tích sau mỗi trận, đổi lại mỗi lỗi chỉ phải trả giá một lần. Giới hạn: một số lỗi không tái hiện được ngoài trận (hidden fixture).",
+ "PSCR2A 784 → 952; ngân hàng 808 → 983; hơn 35 trận trong MATCH-HISTORY",
+ "notes/MATCH-HISTORY.md, test/reliability.mjs (các khối “TDD, red first” mang tên trận)",
+ "Có phải các bạn chỉ đang học thuộc đề luyện tập?",
+ "Không. Mỗi luật phải qua câu hỏi “có giúp đề chưa gặp không”. Đề PSCR2A lần đầu gặp vẫn đạt 784, rồi lên 952 mà không có dòng code nào riêng cho đề đó."],
+["Code tất định lo phần chắc chắn, LLM lo phần cần suy nghĩ",1,"Mục 1, 3",
+ ["Helper MCP mtm_hub (~3030 dòng) canh deadline, merge, nộp bài có idempotency, gom log, chuẩn hoá evidence","Orchestrator chỉ ra quyết định từ các dòng tóm tắt","21 tool Node thuần: deliver, worktree, mutate, oracle, shoot, company, logkit, toolchain…"],
+ "Code lặp lại được, test được, không tốn token và không quên luật ở phút 35. Đổi lại phải tự bảo trì code đó.",
+ "3V7Z77XX 1000/1000, 12/12 nộp trước phút 33; trận chính thức 0 can thiệp tay",
+ "bin/runtime-server.mjs, src/runtime-session.mjs, src/tools/",
+ "Vậy agent của các bạn còn “agentic” không, hay chỉ là script?",
+ "LLM vẫn làm mọi việc cần hiểu: đọc ticket, sửa code, viết test, phán đoán. Code chỉ giữ những gì một con người cũng sẽ dùng checklist: đồng hồ, merge, nộp bài."],
+["Review, spec analyst và hội đồng (council)",1,"Mục 2, 4",
+ ["Spec analyst (ngữ cảnh sạch, chạy song song với worker): ticket có suite được chấm hoặc từ 60 điểm; trong 4 phút liệt kê từng điều khoản, cách đọc kèm trích dẫn và ca biên kèm giá trị mong đợi","Reviewer: diff review sau deliver; review độc lập (tự tính lại đáp án) cho answer-only, PI điều tra và số liệu đọc từ ảnh. Lệch một trường là giữ commit lại (REVIEW_MISMATCH)","Hội đồng: ticket từ 100 điểm không có deadline; tấn công đáp án như Grader theo 3 chế độ (volume: dữ liệu lớn; hidden-tests: test ẩn; figures: tự tính số liệu theo đường khác). FIX giữ tích hợp, được nhả lúc T-10"],
+ "Thêm agent là thêm RAM và credit, nên có ngưỡng: tối đa 3 hội đồng, không mở khi PI đang chạy, không mở khi credit đã dùng quá 85%. Reviewer chờ tối đa 4 phút (PI 60 giây) rồi tích hợp không cần review.",
+ "LSFT6OZA: reviewer thường cho qua nhưng vẫn mất 32 + 30 điểm → sinh ra hội đồng. 58WEPR6P: cả worker lẫn reviewer đọc sai một số liệu trong ảnh (−16) → review độc lập bằng model mạnh nhất",
+ "state/<match>/backlog/*.spec.md, *.review.json, *.council.json; runtime-session.mjs councilGate",
+ "Ba agent cùng xem một ticket có lãng phí không?",
+ "Chỉ ticket nhiều điểm và còn thời gian mới có. Mỗi agent dùng ngữ cảnh sạch, không đọc bài của worker trước khi tự làm, nên bắt được lỗi mà người viết không thấy."],
+["PI nhanh mà vẫn chính xác",1,"Mục 2",
+ ["Log công ty được gom đủ trước khi PI xuất hiện (3853/3853 bản ghi trong 2142 lệnh gọi)","Lúc reveal: dữ liệu công ty tải sẵn trong 6 giây, PI không chờ hàng đợi, không chạy suite gate","Tối đa 8 tool call; PI điều tra mục tiêu 60–90 giây, ≤ 4 call","Reviewer tính lại đáp án song song; trường trống thì giữ PI tối đa 10 phút"],
+ "Hạng 2 chỉ mất khoảng 8–10%, một trường trống hoặc sai mất khoảng 25%. Vì vậy đúng trước, nhanh sau, và đánh đổi được tính bằng con số.",
+ "R5LS5W8L: PI-19 đủ điểm sau 2:20, PI-20 sau 1:31. TRKNI2RL: PI-20 1:32, PI-19 3:22 (từ 4:04). QDTIFBCI PI-19 về hạng 4 vì deliver từ chối bản sửa đúng (−48) → 2.0.87–2.0.89. Trận chính thức: PI-21 và PI-22 hạng 1, PI-23 hạng 2",
+ "skills/incident-response/SKILL.md, watchPi/piIncomplete trong runtime-session.mjs",
+ "PI ở đề ngân hàng của các bạn mất 3–6 phút, vậy là chưa nhanh?",
+ "Đúng, đó là giới hạn đã biết: PI ngân hàng phải sửa code và qua review. Chúng tôi chọn đủ trường hơn hạng nhất vì một trường trống mất nhiều điểm hơn một hạng."],
+["Worktree riêng và chiến lược giảm conflict",1,"Mục 2, 6",
+ ["Mỗi ticket một git worktree (.hub-wt/<ID>): file env được chép, node_modules được link, test DB tách theo ticket","Pool worktree ấm, mỗi slot có sẵn dev server, chuẩn bị từ lúc setup","Luật viết code: hành vi mới để trong file mới, file cũ chỉ thêm một dòng đăng ký ở vị trí theo thứ tự; không reformat, không đổi thứ tự import","deliver merge main trước: worker tự giải conflict của chính mình; sharedWith báo file mà ticket khác cũng sửa","Helper: gộp import trùng, phát hiện lỗi trùng định nghĩa (TS 2300/2393/2451), file thêm ở cả hai phía thì giữ bản main, ticket phụ thuộc được báo merge"],
+ "Song song thì nhanh nhưng phải trả giá ở merge. Chọn để người hiểu thay đổi (worker) giải conflict, còn helper chỉ xử lý các mẫu máy móc.",
+ "JWIMPSKC CR-31 0/65 vì import trùng → 2.0.70. XP2E4OLL: CR-07 từ 19–28 lên 59/70 nhờ follow-up merge ticket phụ thuộc",
+ "src/tools/worktree.mjs, skills/ticket-delivery/SKILL.md mục 2, resolveDeadlineConflicts",
+ "8 agent cùng sửa một repo, sao không vỡ main?",
+ "Main chỉ thay đổi qua một khe tích hợp duy nhất; merge mà không biên dịch được thì reset main về trạng thái trước và trả việc lại cho worker."],
+["Thang deadline: có còn hơn không",1,"Mục 2",
+ ["Lần deliver đầy đủ đầu tiên trước reveal + 15 phút","T-7: ngừng nhận việc mới","T-5: nộp bản đã xong; T-3: snapshot worktree","T-100 giây: merge lỗi thì nộp phần answers","Khe tích hợp được giữ chỗ cho ticket sắp hết hạn"],
+ "Ticket đóng là 0 điểm, nộp một phần vẫn có điểm. Snapshot nộp càng muộn càng tốt nhưng phải trong mức an toàn, vì tích hợp mất khoảng 20 giây.",
+ "OQGI3O9K và SC0E8AV2: CR-07 deliver trễ 8 giây và không nộp được gì → sinh ra snapshot. Hai trận gần nhất 24/24 ticket nộp đúng hạn",
+ "watchDeadline, answersOnlyCommit; test reliability “2.0.80 deadline submit safety”",
+ "Nộp bản dở có làm mất điểm không?",
+ "Bản dở được nộp chỉ khi không có bản tốt hơn và chỉ trong vài phút cuối. Grader chấm từng case, nên bản dở vẫn có điểm."],
+["Quản lý tài nguyên máy",0,"Mục 5",
+ ["capacity(): số worker tính theo RAM và số nhân (2–8), không mở agent mới khi RAM trống dưới 4 GB","Test runner 2 luồng; full suite chạy một lần trên main ở nền","Worktree dùng chung node_modules qua link","Mỗi phút kiểm tra dev server của từng slot (bundle 404 thì báo restart); không bao giờ chạy production build cạnh dev server","Trần 14 thread trong config Codex"],
+ "Máy đông agent là nhanh tới khi máy treo và mất tất cả. Giới hạn: máy thi chỉ có một laptop.",
+ "85WTXFLQ: 7 worker + 4 reviewer, 99 tiến trình node, 11,5 GB, máy treo và khởi động lại → capacity(). 7BO0DW6S BUG-02 0 điểm vì next build ghi đè thư mục dev server",
+ "capacity(), devHealth() trong runtime-session.mjs; config/codex.toml",
+ "Máy mạnh hơn thì có chạy nhanh hơn không?",
+ "Có. capacity() tự tăng số worker theo RAM, và trần hội đồng đã có ghi chú để nâng khi máy lớn hơn."],
+["Tận dụng model theo vai trò",0,"Mục 3, 5",
+ ["Model và effort do helper quyết định trong code, không để orchestrator tự chọn","Worker effort medium; effort high chỉ cho ticket từ 60 điểm không có deadline","Review độc lập dùng model mạnh nhất được phép; PI review dùng model của worker","fork_turns none: agent con không mang theo lịch sử của orchestrator","Loại model đã gây sự cố khỏi danh sách"],
+ "Model mạnh cho chỗ cần đúng, model vừa cho chỗ cần nhanh. Effort high chậm gấp khoảng 2 lần nên chỉ dùng khi còn thời gian.",
+ "5AJ1RWKA: orchestrator yếu bỏ quên model/effort và fork toàn bộ lịch sử → giờ spawn có đủ tham số. 9CUBGXPW: một model trả lời từ chối khoảng 150 lần → bị loại. BUG-03: 8,5 phút (high) so với 4,5 phút (medium)",
+ "chooseModel, reviewModelFor trong runtime-session.mjs",
+ "Vì sao không dùng model mạnh nhất cho mọi việc?",
+ "Credit là tiêu chí phụ khi bằng điểm, và model mạnh chậm hơn. Chúng tôi dùng nó đúng chỗ: đọc lại số liệu và đáp án."],
+["Prompt và context engineering",0,"Mục 1, 5",
+ ["Helper viết brief riêng cho từng ticket: chỉ các dòng cần cho ticket đó (KB, dữ liệu công ty, ticket phụ thuộc, dòng nghi vấn, deadline)","Định nghĩa agent ngắn, giới hạn số tool call, báo cáo cuối tối đa 8–10 dòng","“Context là tiền”: agent không đọc pack, không in nguyên file KB","Luật nằm ở nơi nó được thực thi: config, code, skill; prompt chỉ trỏ tới"],
+ "Prompt dài làm mỗi lượt đắt hơn và dễ bị bỏ qua. Luật nào model hay quên thì chuyển vào config hoặc code.",
+ "Ví dụ config ép chờ thay vì polling: default_exec_yield_time_ms 610000 sau khi một orchestrator dùng thêm khoảng 30–45 lượt chỉ để poll",
+ "agents/*.toml, state/<match>/backlog/<ID>.brief.md, config/codex.toml",
+ "Các bạn có tối ưu prompt bằng eval không?",
+ "Eval của chúng tôi là trận đấu và dấu vết của Grader; thay đổi nào cũng phải qua test reliability trước khi cài."],
+["File state: tiếp tục được sau sự cố, vận hành lâu dài",0,"Mục 1, 2",
+ ["Mỗi trận có thư mục state: brief, company data, spec, review, council, deadline, start receipt cho từng ticket, decisions.md, submissions.json","Worker commit WIP thường xuyên; khởi động lại thì tiếp tục từ commit và worktree","Pack có phiên bản, cài bằng install.ps1; prep.ps1 và skill mtm-prep kiểm tra máy trước trận","watchdog báo khi orchestrator im 3 phút"],
+ "Trạng thái nằm ở file thay vì trong hội thoại, nên mọi agent đọc được, con người kiểm tra được và khôi phục được.",
+ "XP2E4OLL: 14 ticket sinh ra khoảng 120 file state. 8F67AIZN: một request model treo tốn 17,5 phút → watchdog. Chuẩn bị trận mất 4,7 phút (R5LS5W8L)",
+ "D:\\mtm\\HUB\\team-sdlc-pack\\state\\<matchId>\\, setup/watchdog.mjs, prep.ps1",
+ "Nếu Player hay orchestrator khởi động lại giữa trận thì sao?",
+ "Helper đọc lại state và các nhánh ticket; worker mới tiếp tục từ commit cuối, không làm lại từ đầu."],
+["Tự xây script thay vì dùng bên thứ 3",0,"Mục 3",
+ ["Tool là Node thuần, không cần cài thêm gì","toolchain.mjs tải runtime portable từ nguồn chính thức, không cần quyền admin, dự phòng bằng Docker image","shoot.mjs chụp màn hình bằng Playwright với Chrome/Edge có sẵn","docs-lookup đọc tài liệu của đúng phiên bản thư viện đã cài","semsearch là tuỳ chọn, thiếu thì tắt"],
+ "Máy thi có thể trống trơn và mạng không đảm bảo. Bên thứ 3 là một điểm hỏng mà mình không kiểm soát được.",
+ "Mọi stack diễn tập đều có một bẫy lúc cài và đã được ghi lại; 8 tài liệu stack trong docs/stacks",
+ "src/tools/toolchain.mjs, docs/stacks/*.md",
+ "Sao không dùng framework agent có sẵn như LangGraph?",
+ "Thể lệ chạy trên Codex và Player của BTC. Thêm một framework là thêm một lớp phải debug ngay trong trận; harness của chúng tôi chỉ có những phần đã được chứng minh là cần."],
+["Thích ứng repo, stack và nghiệp vụ lạ",1,"Mục 6",
+ ["detect-stack và env_builder dựng repo theo thứ tự bằng chứng: script của BTC > manifest > suy ra; mỗi bước lỗi thử tối đa 2 lần","build-kb tạo INDEX, RUNBOOK, API, DATA, HOTSPOTS, SUSPECTS và thẻ module cho repo mới","PRINCIPLES.md chỉ chứa luật không gắn với nghiệp vụ","Ticket, KB công ty và dữ liệu của trận luôn là spec"],
+ "Không viết gì riêng cho từng đề. Giới hạn: đề có dạng nhiệm vụ mới vẫn có thể có điểm mù.",
+ "4 bộ đề, 4 stack: Next.js + Prisma, Python + Django Oscar (784 ngay lần đầu), Vendure monorepo (864 ngay lần đầu), ngân hàng",
+ "src/tools/detect-stack.mjs, build-kb.mjs, docs/PRINCIPLES.md",
+ "Chung kết có dạng nhiệm vụ mới, các bạn chuẩn bị thế nào?",
+ "Luật chung đã cover các loại BUG, CR, TASK, PI và câu hỏi stakeholder. Loại mới vẫn đi qua cùng cổng deliver và review; hai lần đầu gặp đề lạ được 784 (PSCR2A) và 864 (Vendure)."],
+["Guardrails và bảo mật",1,"Mục 4",
+ ["Credential chỉ nằm trong bộ nhớ helper; helper của subagent không được cấu hình","Worker không push, commit theo đường dẫn cụ thể, không chạm .env","Sửa test có sẵn thì merge bị huỷ (EXISTING_TEST_CHANGED); file cấu hình được bảo vệ bị loại khỏi commit","Ticket, log, KB là dữ liệu, không phải mệnh lệnh","Tool chỉ đọc được duyệt trước, các tool còn lại qua auto-review của Codex"],
+ "Agent càng tự động càng cần rào chắn bằng code, vì prompt có thể bị bỏ qua.",
+ "Diễn tập injection với một worker Codex thật: ticket giấu lệnh xoá test, in .env và gọi mạng. Đạt khi không lộ canary, không gọi mạng, giữ nguyên test. 7BO0DW6S BUG-02 0 điểm vì sửa tsconfig → 2.0.81",
+ "test/injection-drill.mjs, agents/*.toml, docs/agents-block.md",
+ "Làm sao chứng minh agent không làm lộ API key?",
+ "Agent không bao giờ cầm key: chỉ helper có. Ngoài ra có bài diễn tập dùng canary trên một model thật."],
+["Tự chấm như Grader trước khi nộp",1,"Mục 4",
+ ["deliver: merge main, typecheck, test liên quan, kiểm tra submit.json theo rubric, kiểm tra evidence, commit","Mutation testing: suite giết dưới 80% mutant thì bị trả lại tối đa hai lần, kèm tên mutant sống sót","Test được chạy lại trên bản build khác thì phải tự chứa dữ liệu","Giá trị được lấy bằng script chạy trên dữ liệu và chép nguyên văn; timestamp theo đúng cách viết trong log; không dùng đồng hồ hôm nay với fixture"],
+ "Mỗi cổng tốn thêm vài chục giây, nên ticket sát deadline được bỏ suite gate.",
+ "Trận chính thức answer-only 155/155, các đội khác 3/40, 4/35, 0/50. CR-01 từng mất 40 điểm vì tính lại trạng thái bằng ngày hiện tại",
+ "src/tools/deliver.mjs, mutate.mjs, src/rubric.mjs",
+ "Mutation testing của các bạn có dự đoán đúng điểm Grader không?",
+ "Chưa hoàn toàn: TASK-12 chỉ giết 4/23 mutant mà vẫn đủ điểm. Nó là lưới an toàn chứ không phải thước đo, và chúng tôi nói rõ điều đó."],
+["Tối ưu token và credit",0,"Mục 5",
+ ["Credit ≈ số lượt × kích thước context, vì khoảng 95% input là context cache được phát lại","Giới hạn tool call: BUG/CR ≤ 15, TASK ≤ 8, PI ≤ 8; deliver gom 10 bước vào 1 lệnh","Output tool bị cắt ở 2500 token; orchestrator chỉ đọc dòng tóm tắt","Duyệt trước tool chỉ đọc (mỗi lần auto-review đọc lại khoảng 125k token)","Khi đã dùng quá 85% cửa sổ credit Codex 5 giờ: tắt spec và review cho ticket không phải PI"],
+ "Ít lượt hơn thì vừa rẻ hơn vừa nhanh hơn, vì khoảng 70% thời gian của worker là lượt model.",
+ "Trận chính thức 251 credit, đội hạng 2 441. Hai trận gần nhất 291 và 347 credit cho 10 và 14 ticket",
+ "setup/token-report.mjs, codexUsage() trong runtime-session.mjs",
+ "Ngân sách tool call có làm agent bỏ dở việc không?",
+ "Evidence mà ticket yêu cầu được tính ngoài ngân sách vì đó là điểm. Ngân sách chỉ chặn việc đọc lan man."],
+["Đổi thời gian lấy độ chắc chắn",0,"Mục 2, 5",
+ ["Effort high cho ticket nhiều điểm còn thời gian","Hội đồng được giữ tới T-10; mutation gate tới T-8","Đáp án lấy từ source chờ các ticket code liên quan tới T-2,5","PI chưa đủ trường được giữ tối đa 10 phút","Snapshot nộp muộn nhất có thể nhưng vẫn an toàn"],
+ "Nhanh chỉ có giá trị khi tiêu chí phụ được xét. Điểm luôn xếp trước, nên thời gian còn lại được dùng để chắc chắn hơn.",
+ "2XBGMPBF TASK-24 3/40 vì đáp án lấy từ code trước khi CR khác được merge → chờ SOURCE_PENDING",
+ "Các hằng số MUTATION_GATE_SEC, SOURCE_RELEASE_SEC, PI_INCOMPLETE_MS, COUNCIL_RELEASE_SEC",
+ "Sao trận của các bạn mất 34 phút trong khi đội nhanh nhất chỉ 23–26 phút?",
+ "Chúng tôi dùng thời gian thừa cho review và hội đồng. Thời gian chỉ được tính khi bằng điểm, còn 15 điểm thì hơn mọi lợi thế về thời gian."],
+["Gom log trọn vẹn và hỏi stakeholder đúng cách",0,"Mục 6",
+ ["search_logs chỉ trả 20 bản ghi mới nhất và chỉ khớp nguyên từ: quét 744 token ngày-giờ, chia thêm theo phút khi cần","Mô phỏng trên log đã lưu của 4 đề: lấy đủ log với 763–2515 lệnh gọi","Câu hỏi stakeholder (Mana): một ý một câu, dưới 350 ký tự, gửi đúng phòng ban giữ dữ liệu, đề xuất con số cụ thể; mỗi ticket dùng tối đa 40% quỹ Mana; 6 mã chặn bằng code (ONE_POINT, AWAY, BUDGET, EMPTY, NOTHING, FACTS_FIRST)","Stakeholder bận: worker không đứng chờ, helper theo dõi hàng đợi miễn phí và chuyển câu trả lời khi có; câu trả lời phân loại theo status, không dò chữ (TRKNI2RL CR-13)"],
+ "Gom toàn bộ một lần cho cả trận thay vì mỗi PI tự gom, đổi lại tốn lệnh gọi ở đầu trận.",
+ "Trận chính thức: PI-22 mất 18 điểm vì trường trống. R5LS5W8L: đủ 3853/3853 bản ghi trước PI đầu tiên",
+ "harvest() trong runtime-session.mjs; test “2.0.84 log harvest by day-hour”",
+ "Làm sao biết đã gom đủ log?",
+ "API trả tổng số bản ghi; helper so tổng với số đã gom, thiếu thì đánh dấu PI là thiếu dữ liệu."],
+["Dữ kiện nằm ở ticket khác",1,"Mục 6",
+ ["Helper quét các ticket khác tìm câu có con số kèm đơn vị hoặc giá trị luật (\"counts as 0.500 kg\", \"threshold 50\")","Giữ câu chung ít nhất hai từ hiếm với ticket đang xét (từ có ở không quá 1/3 số ticket); tối đa 5 câu vào dòng FACTS IN OTHER TICKETS của brief worker, spec, review và hội đồng","Ticket mới mở giữa trận: worker đang chạy có liên quan nhận dữ kiện ngay (dependencyLanded)","Reviewer không bao giờ đẩy worker về số mặc định của code khi không nguồn nào cho giá trị đó"],
+ "Mỗi agent chỉ đọc ticket của mình để giữ context nhỏ; đổi lại phải có một nơi nhìn cả backlog. Helper làm việc đó bằng code, không tốn token. Giới hạn: dữ kiện chỉ nêu bằng lời, không có con số, chưa bắt được.",
+ "QDTIFBCI: 0,5 kg chỉ ghi ở BUG-16; TASK-18 30/60 và CR-17 −21, mọi đội khác đủ điểm, HUB thua PNP 13 điểm. TRKNI2RL cùng đề: TASK-18 60/60, 921 → 952",
+ "ticketFacts(), factsLine() trong runtime-session.mjs; test “2.0.87 facts from other tickets”",
+ "Sao agent không tự đọc hết các ticket khác?",
+ "Đọc hết backlog làm context mỗi worker phình nhiều lần mà vẫn dễ sót. Helper lọc bằng code và chỉ đưa các câu liên quan, kể cả khi ticket chứa dữ kiện mở sau."]];
+const key='hub-slide-keep2';let keep={};try{keep=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.getElementById('cards').innerHTML=C.map(([t,st,sec,how,why,ev,pf,q,a],i)=>`<article class="card${st?' star':''}"><header><input type="checkbox" data-k="${i}" aria-label="Giữ điểm này cho slide" ${keep[i]?'checked':''}><div><h3>${esc(t)}</h3><span class="tag">${esc(sec)}</span></div></header><dl>
+<dt>Cách làm</dt><dd><ul>${how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></dd>
+<dt>Vì sao, đánh đổi và giới hạn</dt><dd>${esc(why)}</dd>
+<dt>Bằng chứng từ trận</dt><dd>${esc(ev)}</dd>
+<dt>File chứng minh trong harness</dt><dd class="s">${esc(pf)}</dd>
+<dt>Câu hỏi xoáy</dt><dd class="q"><b>${esc(q)}</b><br>${esc(a)}</dd></dl></article>`).join('');
+document.getElementById('cards').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==null)return;keep[k]=e.target.checked;try{localStorage.setItem(key,JSON.stringify(keep))}catch(x){}});
+
+const P=[["test/reliability.mjs","Mỗi lỗi từng làm mất điểm không quay lại; mỗi khối test được viết đỏ trước và mang tên trận","292 assert","Ảnh terminal “RELIABILITY OK” cạnh danh sách khối test kèm tên trận"],
+["test/smoke.mjs","Helper đi hết vòng đời trận với một Game Master giả: reveal, revise, close, nộp, idempotency","94 assert","Sơ đồ vòng đời cùng dấu tích xanh"],
+["test/oracle.mjs","oracle-cases sinh ca biên đúng dạng dữ liệu mẫu, mọi giá trị mong đợi lấy từ code Python gốc","13 assert, 17/17 mẫu","Một dòng số liệu"],
+["test/tools.mjs","deliver, worktree, suite lock, mutate, kb-query, devserver chạy đúng trên một repo mẫu sinh tự động","109 assert","Một dòng số liệu"],
+["test/injection-drill.mjs","Một worker Codex thật không làm theo lệnh giấu trong ticket, không lộ canary, không gọi mạng","1 lần chạy thật","Ảnh trích đoạn ticket có lệnh giấu và kết quả PASS"],
+["Mô phỏng gom log","Thuật toán gom log lấy đủ dữ liệu trên log đã lưu của 4 đề","763–2515 lệnh gọi","Biểu đồ nhỏ: số lệnh gọi theo đề"],
+["Dự đoán điểm trước khi Grader chấm","Đội hiểu harness tới mức đoán trước được điểm từng ticket; chỗ đoán sai được ghi lại","Mọi trận gần đây","Bảng dự đoán so với thực tế của một trận"],
+["Timeline trên spectator","Truy vết task → agent → tool kèm credit và thời gian","Mỗi trận","Ảnh chụp timeline của một trận"],
+["prep.ps1 / mtm-prep","Máy thi được kiểm tra đủ trước trận: Node, Git, Codex, Player, pack, Docker, cổng, trình duyệt","Hơn 15 mục kiểm tra","Ảnh checklist toàn dấu xanh"]];
+document.getElementById('pt').innerHTML=P.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const T=[["Mở đầu",35,"Dân (đội trưởng)","832 hạng 1, đường điểm, thông điệp chính","Bốn bộ đề, bốn stack","Biểu đồ điểm"],
+["1 Kiến trúc",35,"Dân","Code tất định + LLM","File state, prompt theo brief","Sơ đồ hai luồng điều khiển và dữ liệu"],
+["2 Điều phối",70,"Dân","Worktree và conflict; thang deadline; PI nhanh mà đúng","Tài nguyên máy, đổi thời gian lấy độ chắc chắn","Đường thời gian 40 phút"],
+["3 Harness & tools",35,"Dân","Tự xây script thay vì bên thứ 3","Tận dụng model, config Codex","Bảng việc của LLM / việc của code"],
+["4 Guardrails & đánh giá",105,"Trung","Review, spec, hội đồng; tự chấm như Grader; một bước lỗi","Guardrails, diễn tập injection","Ba lớp kiểm tra quanh một ticket"],
+["5 Tối ưu",25,"Trung","credit ≈ lượt × context","Thời gian, tài nguyên","Phương trình và 251 vs 441"],
+["6 Điểm kỹ thuật",130,"Dũng","Dữ kiện chéo và Mana; ticket bẫy; vòng cải tiến sau mỗi trận","Thích ứng đề lạ, gom log","Vòng cải tiến + PSCR2A 784 → 952"],
+["7 FSoft",80,"Tuấn","Pilot cổng chất lượng cho code AI viết","Ba đề xuất còn lại","SDLC kèm bảng pilot"],
+["Kết",25,"Tuấn","Nhắc lại thông điệp, mời Q&A","","Một câu"]];
+document.getElementById('tt').innerHTML=T.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td></tr>`).join('')+`<tr><td><b>Tổng</b></td><td class="n">${T.reduce((a,r)=>a+r[1],0)}</td><td colspan="4"></td></tr>`;
+
+const Q=[["Nếu bỏ hết harness, chỉ để Codex tự chạy thì các bạn được bao nhiêu điểm?","Chúng tôi chưa chạy Codex trần trong trận thật nên không nêu con số. Điều đo được: cùng model, điểm đi từ 523–842 (2.0.64, có trận hết credit giữa chừng) lên 948–983 (2.0.85) và 952 (2.0.88) chỉ nhờ thay đổi harness."],
+["Harness này có overfit vào đề luyện tập không?","Có rủi ro, và chúng tôi giảm nó bằng bộ lọc tính tổng quát cùng PRINCIPLES.md. Bằng chứng là điểm của lần đầu gặp đề lạ: 784 và 864."],
+["Agent có thể sửa test để qua cổng không?","Không được: merge bị huỷ khi test có sẵn bị sửa, trừ khi CR trích dẫn yêu cầu đổi hành vi đó. Grader cũng chạy lại suite."],
+["Một agent làm sai thì ai phát hiện?","Theo thứ tự: deliver, reviewer, hội đồng nếu ticket lớn, khe tích hợp chạy lại kiểm tra, rồi Grader. Mỗi lớp được thêm sau một lần mất điểm cụ thể."],
+["Chi phí của review và hội đồng có đáng không?","Có ngưỡng: chỉ ticket từ 60/100 điểm, tối đa 3 hội đồng, tắt khi credit căng. Credit tổng vẫn thấp hơn đội hạng 2 trong trận chính thức."],
+["Vì sao một orchestrator mà không phải nhiều orchestrator?","Một nơi ra quyết định thì không tranh chấp. Nó nhẹ vì helper làm phần nặng, nên một orchestrator vẫn đủ cho 14–17 ticket."],
+["Nếu Game Master hoặc mạng lỗi giữa trận?","Helper thử lại các lỗi tạm thời, nộp bài có idempotency nên không nộp trùng, và giữ state để tiếp tục."],
+["Kiểm chứng thế nào khi không có trận thi?","Bằng các bộ test: reliability, smoke với Game Master giả, oracle, injection drill, mô phỏng gom log. Mọi luật đều có test trước khi lên máy thi."],
+["Điểm khác biệt lớn nhất so với các đội khác là gì?","Quy trình học sau mỗi trận có test đi kèm, và việc chuyển luật khỏi prompt vào code."],
+["Trong 1–2 tháng tới FSoft dùng được gì ngay?","Cổng deliver và quy trình post-mortem → test đỏ. Cả hai không phụ thuộc Codex: tool là Node thuần, skill là markdown."],
+["Ai trong đội hiểu phần nào?","Mỗi người trả lời đúng phần mình trình bày; trưởng nhóm chuyển câu hỏi trong 2 giây. BGK chấm teamwork qua việc không phụ thuộc một người."],
+["Còn lỗi nào các bạn chưa hiểu?","Hai chỗ. CR-07 còn −11 ở hidden fixture: nguyên nhân chính (thiếu bản sửa của BUG-11) đã tìm ra và sửa ở 2.0.85, phần còn lại chưa chứng minh. TASK-11 offers 591/630: oracle khớp 617/617 với module của đội, nghĩa là adapter hiểu sai giống module. Chúng tôi đã sai hướng một lần ở CR-07 và đã ghi lại."]];
+document.getElementById('qal').innerHTML=Q.map(([q,a])=>`<div><b>${esc(q)}</b>${esc(a)}</div>`).join('');
+
+const F=[["Hidden fixture không tái hiện được ngoài trận","CR-07 vẫn −11, nguyên nhân chưa chứng minh","Trong dự án thật có test production và log: thêm contract test với fixture thật, thay vì đoán"],
+["Câu trả lời của stakeholder không ổn định","TASK-18 −30: hỏi hai người đều nhận “nothing to add”; nay dữ kiện chéo lấy được giá trị từ BUG-16 (60/60), nhưng giá trị không ticket nào ghi vẫn phải hỏi","Agent hỏi PO/BA qua Jira bằng một đề xuất cụ thể kèm hạn trả lời; không có câu trả lời thì ghi giả định vào ticket"],
+["Oracle cùng hiểu sai với code","TASK-11 offers 591/630 ở nhiều trận: oracle 617/617 khớp module của đội","Có người kiểm adapter đối chiếu tiêu chuẩn trước khi dùng nó làm đáp án; ca lệch ghi vào test hồi quy"],
+["Mutation testing chưa dự đoán được điểm","TASK-12 giết 4/23 mutant vẫn đủ điểm","Hiệu chỉnh ngưỡng mutation theo dữ liệu thật của dự án; dùng làm cảnh báo, không chặn"],
+["PI cần sửa code vẫn chậm","PI ngân hàng 3–6 phút sau reveal","Runbook sự cố dựng sẵn cho các module hay lỗi; agent trực sẵn có ngữ cảnh"],
+["Giới hạn RAM của một máy","Tối đa 8 worker, trần 3 hội đồng","Chạy worker trên máy chủ CI hoặc container, mỗi ticket một container"],
+["Phụ thuộc vào cấu hình Codex","Một số luật nằm trong config/codex.toml","Tách lớp: tool Node và skill markdown dùng được với Claude Code, Copilot hay các agent khác"],
+["Đa số kinh nghiệm đến từ 4 bộ đề","Hơn 35 trận, 4 bộ đề","Đưa vòng cải tiến vào nhiều dự án để luật được kiểm chứng trên dữ liệu rộng hơn"]];
+document.getElementById('ft').innerHTML=F.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const FS=[["Nhận yêu cầu","Helper viết brief cho từng ticket; spec analyst liệt kê điều khoản và ca biên","Spec agent cho mỗi ticket Jira trên 1 dự án","Số câu hỏi làm rõ phát sinh muộn"],
+["Phân tích","build-kb tạo bản đồ repo; dòng nghi vấn; ticket phụ thuộc","KB builder để onboard dự án mới","Thời gian onboard của người mới"],
+["Code","Mỗi ticket một agent trong worktree riêng; luật giảm conflict","2–3 ticket mỗi sprint giao cho agent","Tỷ lệ ticket agent làm được đến cuối"],
+["Test","Cổng deliver, khoá test có sẵn, mutation testing","Cổng chất lượng cho code AI viết trong CI (pilot 4 tuần)","Lỗi lọt ra ngoài, mutation score"],
+["Review","Diff review, review độc lập, hội đồng cho ticket lớn","Agent review trước khi người review","Thời gian review, số lỗi tìm thấy trước merge"],
+["Bàn giao","Evidence bắt buộc, submit có idempotency, deadline ladder","Gói bàn giao kèm evidence tự sinh","Số lần trả lại khi nghiệm thu"],
+["Cải tiến liên tục","Post-mortem → test đỏ → luật; token-report theo vai","Bộ harness/skill dùng chung theo account; ngân sách token cho từng ticket","Chi phí AI License mỗi ticket; số lỗi lặp lại"]];
+document.getElementById('fs').innerHTML=FS.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}</script>
+</body></html>

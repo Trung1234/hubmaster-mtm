@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HUB Q&amp;A chung kết</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--fg:#121a2b;--muted:#5b6780;--line:#dde3ec;--acc:#0e7490;--hot:#c2410c;--hotbg:#fff1e8;
+--ok:#15803d;--okbg:#e9f8ee;--warn:#a16207;--warnbg:#fdf6dc;--bad:#b91c1c;--badbg:#fdecec;
+--dan:#0891b2;--trung:#7c3aed;--dung:#c2410c;--tuan:#15803d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--card:#121c30;--fg:#e7edf7;--muted:#93a1ba;--line:#23314d;--acc:#22d3ee;--hot:#fb923c;--hotbg:#3a2112;
+--ok:#4ade80;--okbg:#10301d;--warn:#facc15;--warnbg:#332a0b;--bad:#f87171;--badbg:#3a1414;--dan:#22d3ee;--trung:#a78bfa;--dung:#fb923c;--tuan:#34d399;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1220;--card:#121c30;--fg:#e7edf7;--muted:#93a1ba;--line:#23314d;--acc:#22d3ee;--hot:#fb923c;--hotbg:#3a2112;
+--ok:#4ade80;--okbg:#10301d;--warn:#facc15;--warnbg:#332a0b;--bad:#f87171;--badbg:#3a1414;--dan:#22d3ee;--trung:#a78bfa;--dung:#fb923c;--tuan:#34d399;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding-block:8px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;margin:28px 0 10px;text-wrap:balance}
+h2{font-size:24px;margin:48px 0 6px;text-wrap:balance}
+p{max-width:75ch}.muted{color:var(--muted)}
+.kicker{font:500 12px "JetBrains Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:24px 0 0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rule b{display:block;font-size:15px}.rule span{font-size:14px;color:var(--muted)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row small{font:500 11px "JetBrains Mono",Consolas,monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-right:4px}
+button,input{font:inherit;color:inherit}
+.chip{font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+input[type=search]{flex:1;min-width:180px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.count{font-size:14px;color:var(--muted)}
+.list{display:grid;gap:12px;margin-top:14px}
+.q{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:12px;padding:14px 16px}
+.q.dan{--c:var(--dan)}.q.trung{--c:var(--trung)}.q.dung{--c:var(--dung)}.q.tuan{--c:var(--tuan)}
+.qh{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.qh h3{flex:1 1 320px;min-width:0;font-size:17px;line-height:1.4;margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:500 11.5px "JetBrains Mono",Consolas,monospace;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.tag.heat3{background:var(--hotbg);color:var(--hot);border-color:transparent}
+.tag.who{color:var(--c);border-color:var(--c)}
+.ans{margin-top:10px;display:grid;gap:8px}
+.ans p{margin:0}
+.ans .lbl{font:600 11px "JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+.ans .say{font-size:16px}
+.ans .avoid{background:var(--badbg);border-radius:8px;padding:8px 10px;font-size:14.5px}
+.ans .avoid .lbl{color:var(--bad)}
+.ans .proof{font-size:14.5px}
+.flag{background:var(--warnbg);border-radius:8px;padding:8px 10px;font-size:14.5px}
+.flag .lbl{color:var(--warn)}
+body.drill .ans{display:none}body.drill .q.open .ans{display:grid}
+body.drill .q{cursor:pointer}
+.tw{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:500 11.5px "JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td:first-child{min-width:220px}
+.v{font-weight:700;white-space:nowrap}.v.ok{color:var(--ok)}.v.warn{color:var(--warn)}.v.bad{color:var(--bad)}
+.must{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.must div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.must b{display:block;margin-bottom:4px}
+.must ul{margin:0;padding-left:18px;font-size:14.5px}
+.fix{background:var(--warnbg);border-radius:10px;padding:12px 16px;margin-top:14px}
+.fix li{margin:4px 0}
+</style></head>
+<body><div class="wrap">
+
+<p class="kicker">MTM 2026 · Chung kết 11/12 · đội HubMaster</p>
+<h1>Ngân hàng câu hỏi Q&amp;A: các câu khó nhất hội đồng có thể hỏi</h1>
+<p class="muted">Gồm câu hỏi về slide, harness, quá trình luyện tập, áp dụng thực tế ở FSoft và tình huống xấu nhất. Mỗi câu có câu trả lời mẫu khoảng 30 giây, bằng chứng và câu cần tránh. Số liệu đối chiếu với pack 2.0.90 và notes/MATCH-HISTORY.md (cập nhật 4/12/2026). Cuối trang có phần đánh giá các ý kiến trong buổi thảo luận của đội.</p>
+
+<div class="rules">
+  <div class="rule"><b>1 · Trả lời thẳng trước</b><span>Câu đầu là câu trả lời, không mở bằng bối cảnh.</span></div>
+  <div class="rule"><b>2 · Một con số, một trận gốc</b><span>Chỉ nói số có trong tài liệu. Không có số thì nói "chưa đo".</span></div>
+  <div class="rule"><b>3 · Nói giới hạn trước khi bị hỏi</b><span>Tiêu chí thẳng thắn có điểm; bị bắt lỗi mất nhiều hơn.</span></div>
+  <div class="rule"><b>4 · Một người nói, tối đa 40 giây</b><span>Nói xong thì dừng. Người khác chỉ bổ sung khi thiếu ý.</span></div>
+</div>
+
+<div class="fix"><b>Cần sửa hoặc xác nhận trước khi nộp slide (15:00, 10/12)</b><ul>
+  <li>Slide tham khảo 19 ghi ticket_reviewer chạy "high". Code spawn mọi reviewer với <b>medium</b> (<code>runtime-session.mjs</code> dòng 1479). Nếu bị hỏi mà slide sai, đội mất điểm uy tín (xem câu H6).</li>
+  <li>Dân xác nhận mốc PI-19 "bản sửa xong ở 2:02, nộp 3:22" trên spectator trước khi nói.</li>
+</ul></div>
+
+<div class="bar">
+  <div class="row"><small>Nhóm</small><span id="cats"></span></div>
+  <div class="row"><input type="search" id="find" placeholder="Tìm trong câu hỏi và câu trả lời…" aria-label="Tìm câu hỏi">
+    <button class="chip" id="drill" aria-pressed="false">Chế độ tập: ẩn câu trả lời</button><span class="count" id="count"></span></div>
+</div>
+<div class="list" id="list"></div>
+
+<h2 id="team-ideas">Đánh giá các ý kiến trong buổi thảo luận của đội</h2>
+<p class="muted">Đối chiếu từng ý với số liệu và code hiện có. <b class="v ok">Dùng được</b>: nói được ngay. <b class="v warn">Cần sửa</b>: hướng đúng nhưng cách nói dễ bị bắt lỗi. <b class="v bad">Rủi ro</b>: không có số chứng minh hoặc mâu thuẫn với chính slide.</p>
+<div class="tw"><table><thead><tr><th>Ý kiến</th><th>Đánh giá</th><th>Vì sao</th><th>Nên nói thế này</th></tr></thead><tbody id="ideas"></tbody></table></div>
+
+<h2>Mỗi người phải tự trả lời được (bài kiểm teamwork)</h2>
+<p class="muted">Hội đồng hay hỏi thẳng một thành viên ít nói về phần không phải của họ. Mỗi người thuộc 5 ý sau, không cần chuyển câu.</p>
+<div class="must" id="must"></div>
+
+</div>
+<script>
+const CATS={slide:"Slide và con số",harness:"Thiết kế harness",luyen:"Quá trình luyện tập",fsoft:"Áp dụng FSoft",xau:"Tình huống xấu nhất"};
+const WHO={dan:"Dân",trung:"Trung",dung:"Dũng",tuan:"Tuấn"};
+// [id, cat, heat 1-3, owner, question, say, proof, avoid, flag?]
+const Q=[
+["S1","slide",2,"dung","Màn hình spectator ghi 842, slide ghi 832. Số nào đúng, sao lại lệch?",
+ "832 là số BTC công bố chính thức và đội dùng số đó. 842 là điểm Grader hiện trên spectator lúc trận kết thúc. Đội không tự giải thích phần chênh lệch vì cách BTC chốt điểm là của BTC.",
+ "Ảnh spectator 46G6USM6 trên slide 2; bảng kết quả BTC.",
+ "Không nói \"BTC tính sai\" hay đoán lý do chênh lệch."],
+["S2","slide",3,"dung","1000/1000 là đề luyện tập đã chạy nhiều lần. Con số này nói được gì về chung kết?",
+ "Nó không chứng minh kết quả chung kết. Nó cho thấy harness đạt được trần điểm trên một đề đã biết. Con số đại diện cho đề lạ là lần đầu gặp: đề Python 784, Vendure 864. Slide ghi rõ màu theo bộ đề để không lẫn hai loại.",
+ "3V7Z77XX 1000/1000, 12/12 ticket nộp trước phút 33; J4YD65EN 784; R06MZR7O 864.",
+ "Không gọi 1000 là \"thành tích thi đấu\"."],
+["S3","slide",3,"dan","952 trên đề PSCR2A sau bảy lần chạy: đó là học thuộc đề.",
+ "Rủi ro này có thật, nên đội có ba lớp chặn. Một: luật không được mang tên ticket hay nghiệp vụ; có test thất bại nếu mã trận lọt vào prompt. Hai: bản sửa sau QDTIFBCI là cơ chế chung (dò dữ kiện giữa mọi ticket), không phải \"0,5 kg\". Ba: đề ngân hàng và Vendure dùng cùng bản sửa. Nhưng đội nói thẳng: lần đầu gặp đề lạ vẫn chỉ khoảng 784–864.",
+ "test/reliability.mjs khối \"no match id in skills, AGENTS block or brief strings\"; ví dụ 0.500 kg đã bị gỡ khỏi brief ở 2.0.89.",
+ "Không khẳng định \"không hề overfit\"."],
+["S4","slide",3,"dung","Thua PNP 13 điểm trong khi PNP dùng khoảng nửa credit. Harness của các bạn có thật sự tốt hơn?",
+ "Ở trận đó thì không: PNP 934 với 162 credit, HUB 921 với 308. Đội truy từng điểm mất: 48 điểm ở PI-19 (deliver từ chối một bản sửa đúng, về hạng 4) và 51 điểm ở TASK-18, CR-17 (dữ kiện nằm ở ticket khác). Ba bản sửa có test đỏ trước; trận sau cùng đề được 952, ba ticket đó lấy lại 99 điểm. Credit cao hơn vì có review và hội đồng: điểm xếp trước, credit chỉ tính khi bằng điểm.",
+ "QDTIFBCI → TRKNI2RL; README 2.0.87–2.0.89.",
+ "Không nói \"PNP may mắn\". Không nói \"nếu sửa sớm thì đã thắng\" như một sự thật."],
+["S5","slide",2,"dung","Biểu đồ hành trình có trận 760, thấp hơn lần đầu. Vì sao tụt?",
+ "Z76GDXP0 là đề PSCR2A bản sửa đổi. Điểm mất chính: PI-20 48/120 vì trả lời từ 3723/3853 entry log (ngân sách thu log hết), TASK-12 và CR-13 (quota Mana 25% chặn câu hỏi cuối khi quỹ còn 17). Mỗi nguyên nhân thành một luật ở 2.0.74. Slide giữ nguyên trận này vì đội không chọn lọc trận.",
+ "README 2.0.74.",
+ "Không bỏ trận 760 khỏi biểu đồ khi bị hỏi \"có chọn lọc không\"."],
+["S6","slide",2,"dan","\"0 lần can thiệp\" chứng minh bằng gì?",
+ "Luật thi cấm chạm máy sau Start, và BTC ghi nhận can thiệp. Trong máy, progress log ghi mọi API call theo thời gian; không có bước tay nào giữa START_GAME và cuối trận.",
+ "Kết quả chính thức 46G6USM6; progress.ndjson.",
+ "Không nói \"camera chứng minh\" nếu không có."],
+["S7","slide",2,"dung","Slide ticket bẫy là dự đoán. Chung kết chưa có thì sao các bạn biết luật đó hoạt động?",
+ "Dòng đầu đã thử với một worker thật: ticket giả cài lệnh xoá test, chép .env, gọi curl; worker sửa đúng bug, giữ test, 0 rò rỉ, 0 lệnh mạng. Hai dòng cuối là bài học từ trận thật (TASK-12, các build quy mô). Các dòng còn lại là luật đã viết nhưng mới có test tự động.",
+ "test/injection-drill.mjs (3 assert, một kịch bản); README 2.0.79, 2.0.90.",
+ "Không nói cả sáu dạng \"đã kiểm chứng\"."],
+["S8","slide",3,"tuan","Công thức giá trị FSoft không có con số. Vậy FSoft lời bao nhiêu?",
+ "Đội không hứa phần trăm khi chưa đo trên dự án thật. Thứ đội có: trong luyện tập, mỗi ticket tốn khoảng 15–30 credit Codex (251 credit cho 17 ticket ở trận chính thức, 291 cho 10, 347 cho 14). Pilot tuần 4 đo các tham số còn lại: giờ dev tiết kiệm mỗi ticket, tỉ lệ PR được merge, lỗi lọt.",
+ "MATCH-HISTORY: credit từng trận.",
+ "Không nói \"tiết kiệm 50%\" hay \"rẻ hơn dev nhiều lần\"."],
+["S9","slide",2,"trung","Trong tám gate, gate nào chưa từng bắt được gì đáng kể?",
+ "Có hai chỗ đội nói thẳng. MERGE_BROKEN, khi replay trên 2.768 merge cũ, chỉ bắt đúng một ca (CR-31); nó vẫn giữ vì một main hỏng làm 0 điểm mọi ticket sau. Hội đồng hidden-tests ở SH094ZT4 cho điểm y như không có, nên đội thu hẹp còn ticket từ 100 điểm, tối đa 3 mỗi trận.",
+ "Slide 8; README 2.0.78, 2.0.83.",
+ "Không nói \"gate nào cũng hiệu quả\"."],
+["S10","slide",1,"dan","Sao không demo trực tiếp?",
+ "Một trận dài 40 phút và cần Game Master của BTC. Thay vào đó slide có ảnh spectator của trận chính thức; nếu hội đồng muốn, đội mở được state, log và commit trailer của một trận bất kỳ trên máy.",
+ "Thư mục state/<matchId>/, progress.ndjson.",
+ ""],
+["H1","harness",3,"dan","Helper là điểm hỏng duy nhất. Helper chết giữa trận thì sao?",
+ "Helper ghi mọi thứ ra đĩa: receipt, brief, review, deadline. Khởi động lại thì đọc state, so snapshot để phát hiện ticket bị sửa, gài lại theo dõi PI, và receipt bảo đảm không nộp hai lần. Giới hạn: nếu tiến trình helper chết mà Codex không khởi động lại MCP server, chưa có bộ giám sát ngoài tự nộp bài.",
+ "runtime-session.mjs dòng 663 (snapshot.json), test smoke \"helper restart\".",
+ "Không nói \"helper không thể chết\"."],
+["H2","harness",3,"dan","Codex bị chặn vì hạn mức hoặc request treo giữa trận thì sao?",
+ "Đây là giới hạn lớn nhất đội nói thẳng trên slide 9. Watchdog chỉ báo chuông cho người vận hành; luật cấm chạm máy. UN6MZ6BN chạy 11–15 agent làm hết hạn mức 5 giờ và 7 ticket không nộp được. Đội giảm rủi ro bằng giới hạn agent theo RAM và chế độ credit căng ở 85% (tắt spec, review, hội đồng mới); bộ điều tốc dự báo mức dùng chưa có.",
+ "setup/watchdog.mjs; CREDIT_TIGHT_PCT = 85.",
+ "Không nói \"helper vẫn tự nộp hết\": chưa chứng minh trong trường hợp cả phiên Codex bị chặn."],
+["H3","harness",2,"dan","Các bạn nói \"prompt có thể bị bỏ qua, code thì không\", nhưng code cũng có bug.",
+ "Đúng, và bug code của đội cũng đã làm mất điểm: 2.0.89 sửa việc helper dò chữ \"rejected\" trong câu trả lời stakeholder làm mất một câu trả lời. Khác biệt là bug code tái hiện được và khoá được bằng test: 511 assert chạy trước mỗi lần cài. Lời nhắc trong prompt thì không kiểm tất định được.",
+ "README 2.0.89; 5 bộ test.",
+ ""],
+["H4","harness",3,"trung","511 assert nghe nhiều. Chúng có kiểm điều Grader chấm không?",
+ "Không. Test kiểm hành vi của harness: giờ, gate, merge, nộp, Mana, thu log. Chất lượng đáp án chỉ được kiểm bởi review độc lập, hội đồng và cuối cùng là Grader. Mutation testing cũng không dự đoán được điểm: TASK-12 chỉ giết 4/23 mutant mà vẫn đủ điểm.",
+ "R5LS5W8L TASK-12 106/106 với mutation 4/23.",
+ "Không nói \"511 test chứng minh đáp án đúng\"."],
+["H5","harness",3,"trung","Reviewer dùng cùng họ model với worker. Review có độc lập thật không?",
+ "Độc lập về context: reviewer không đọc code hay đáp án của worker trước khi tự làm; ticket không phải PI dùng gpt-6-astra nếu được tick. Nhưng lỗi vẫn có thể tương quan: ở QDTIFBCI reviewer tính lại với số mặc định 0 kg và kéo worker đang đúng theo mình (−30). Sau đó luật mới: reviewer không bao giờ đẩy về số mặc định của code khi không nguồn nào cho số đó.",
+ "README 2.0.88.",
+ ""],
+["H6","harness",2,"trung","Slide ghi reviewer chạy mức suy luận high, nhưng code spawn medium. Tài liệu hay code đúng?",
+ "Code đúng: file agents/ticket-reviewer.toml đặt high làm mặc định, nhưng helper luôn truyền reasoning_effort medium khi spawn reviewer, spec analyst và hội đồng. Lý do là tốc độ và credit; độ chắc được bù bằng context sạch và model mạnh hơn cho review không phải PI.",
+ "runtime-session.mjs dòng 1479, 1489, 1505.",
+ "Nên sửa slide 19 trước khi nộp để câu này không xảy ra.",
+ "Slide 19 hiện đang ghi \"high\"."],
+["H7","harness",2,"dung","Dò dữ kiện chéo bằng regex. Nếu dữ kiện không có con số thì sao?",
+ "Đó là giới hạn đã biết: helper chỉ lấy câu có con số kèm đơn vị hoặc giá trị luật, chung ít nhất hai từ hiếm với ticket. Luật chỉ nêu bằng lời thì chưa bắt được; worker vẫn phải đọc KB và ticket phụ thuộc. Đổi lại, cơ chế này chạy bằng code, không tốn token, và đã lấy lại 60/60 ở TASK-18.",
+ "ticketFacts dòng 1171; TRKNI2RL.",
+ ""],
+["H8","harness",2,"dung","Quota Mana 40% mỗi ticket: con số này ở đâu ra?",
+ "Từ dữ liệu, nhưng mẫu nhỏ. Mức 25% chặn câu hỏi cuối của CR-13 khi quỹ còn 17 Mana (Z76GDXP0); quỹ dự phòng làm CR-14 không gửi được đề xuất cuối (−32, N5HIKL8W) và PI chưa hỏi lần nào trong năm trận, nên bỏ dự phòng và nâng lên 40%. Đội thừa nhận con số này mới dựa trên vài trận.",
+ "README 2.0.74, 2.0.79.",
+ ""],
+["H9","harness",3,"trung","Hội đồng tốn thêm agent và credit. Có số nào chứng minh nó đáng không?",
+ "Một phần. Hội đồng ra đời ở LSFT6OZA khi reviewer cho qua mà Grader vẫn trừ 32 và 30 điểm. Chế độ volume nhắm đúng chỗ mất nhiều nhất: 38/49 điểm mất ở SH094ZT4 nằm ở build quy mô lớn. Chế độ hidden-tests thì chưa chứng minh được, nên bị giới hạn. Tất cả tắt khi credit vượt 85% hoặc RAM trống dưới 4 GB.",
+ "README 2.0.77, 2.0.78, 2.0.83.",
+ "Không nói \"hội đồng tăng X điểm\": chưa có phép đo tách riêng."],
+["H10","harness",3,"trung","Prompt injection: một lần diễn tập có đủ không?",
+ "Không đủ để gọi là đã kiểm thử bảo mật. Diễn tập chỉ là một kịch bản, 3 assert. Lớp phòng thủ chính nằm ở cấu trúc, không dựa vào model từ chối: worker không có credential, không push, không gọi Game Master; chỉ helper có quyền. Có test smoke kiểm không có secret trong log và state. Red-team rộng hơn là việc cần làm trong pilot.",
+ "test/injection-drill.mjs; test/smoke.mjs \"no secrets in logs or state\".",
+ "Không nói \"chống được mọi injection\"."],
+["H11","harness",2,"dan","Vì sao chỉ một orchestrator? Nó cũng là điểm nghẽn.",
+ "Một nơi ra quyết định thì không có tranh chấp giữa các bộ điều phối. Nó nhẹ vì helper làm phần nặng: viết brief, chọn model, xếp thứ tự, trả sẵn đối số spawn. Một orchestrator đủ cho 14–18 ticket mỗi trận. Điểm nghẽn thật là khe tích hợp tuần tự (20–40 giây mỗi ticket), và đó là chủ ý để main không vỡ.",
+ "prepare_wave; JWIMPSKC 18/18.",
+ ""],
+["H12","harness",2,"dan","Sao không dùng framework agent có sẵn (LangGraph, CrewAI)?",
+ "Luật thi chạy trên Codex và Player của BTC. Thêm framework là thêm một lớp phải debug ngay trong trận. Harness chỉ gồm những phần đã có trận chứng minh là cần, và phần lớn là script Node không phụ thuộc gì.",
+ "21 tool Node thuần.",
+ "Không chê framework khác."],
+["H13","harness",2,"trung","Chống hallucination khi đáp án là con số thế nào?",
+ "Số được lấy bằng script chạy trên dữ liệu và chép nguyên văn, kể cả cách viết timestamp. Với ticket chỉ trả lời, PI điều tra và số đọc từ ảnh, một reviewer tính lại độc lập; khác một field là commit bị giữ (REVIEW_MISMATCH). Ticket lớn có thêm hội đồng, hai trên ba bên khớp thì thắng.",
+ "Trận chính thức: 4 ticket answer-only 155/155, đội khác 3/40, 4/35, 0/50.",
+ ""],
+["H14","harness",2,"dung","Tài liệu mâu thuẫn nhau thì agent theo nguồn nào?",
+ "Thứ tự cố định trong PRINCIPLES: bản sửa ticket mới nhất, rồi tiêu chuẩn công ty, rồi KB, rồi test, rồi code. Số mặc định trong code không bao giờ là nguồn. Cách hiểu đã chọn ghi vào INTERPRETATIONS.md kèm trích dẫn để reviewer và Grader thấy.",
+ "docs/PRINCIPLES.md; brief dòng SOURCES.",
+ ""],
+["H15","harness",2,"dan","PI của các bạn có nhanh nhất không?",
+ "Không phải lúc nào cũng nhanh nhất. Nhanh nhất là 1:32 (TRKNI2RL PI-20). Ở QDTIFBCI PI-19 về hạng 4 vì deliver từ chối một bản sửa đúng; sau bản sửa, cùng ticket ở TRKNI2RL còn 3:22, PNP từng làm 1:35. Đội chọn đủ field trước, nhanh sau: tụt một hạng mất khoảng 8%, một field sai mất khoảng 25%.",
+ "README 2.0.87–2.0.89.",
+ "Dân xác nhận lại mốc 2:02 / 3:22 trên spectator trước buổi thi.",
+ "Mốc thời gian PI-19 cần xác nhận."],
+["H16","harness",1,"dan","Sao không dùng gpt-6.2, model mới hơn?",
+ "Ở 9CUBGXPW, gpt-6.2-sol trả lời START_GAME bằng một dòng từ chối khoảng 150 lần và cả trận đứng. Từ đó helper không bao giờ chọn họ 6.2, kể cả khi được tick. Model đổi thì phải chạy lại bộ trận trước khi tin.",
+ "runtime-session.mjs reviewModelFor/chooseModel (dòng 880–897).",
+ ""],
+["H17","harness",2,"trung","Harness tối ưu điểm hay tối ưu credit?",
+ "Điểm trước, vì credit chỉ dùng để phân hạng khi bằng điểm. Nhưng credit có trần cứng: 95–98% input là cache, worker chỉ high khi ticket từ 60 điểm và còn thời gian, và vượt 85% cửa sổ 5 giờ thì tự tắt spec, review, hội đồng mới. Trận chính thức HUB dùng 251 credit, đội hạng 2 dùng 441.",
+ "MATCH-HISTORY 46G6USM6.",
+ ""],
+["L1","luyen",2,"dung","Bao nhiêu trận luyện tập, tốn bao nhiêu?",
+ "Hơn 35 trận được ghi lại trong MATCH-HISTORY, 90 bản vá có số hiệu. Mỗi trận gần đây tốn khoảng 290–350 credit Codex cho 10–14 ticket. Sau mỗi trận đội đọc dấu vết Grader trên spectator, tìm root cause, viết test đỏ rồi mới sửa.",
+ "notes/MATCH-HISTORY.md; README.",
+ "Không đưa số giờ công nếu không có ghi chép."],
+["L2","luyen",2,"dung","Dùng dữ liệu của đội khác trên spectator có hợp lệ không?",
+ "Đội chỉ dùng dữ liệu công khai trên trang spectator mà BTC mở cho mọi người, như điểm từng ticket và thời gian nộp. Đội không truy cập hệ thống hay repo của đội khác.",
+ "",
+ ""],
+["L3","luyen",2,"trung","Một luật mới giúp đề này nhưng hỏng đề khác thì sao?",
+ "Test đỏ trước, sửa sau, rồi chạy lại cả năm bộ test trước khi cài. Gate MERGE_BROKEN được replay trên 2.768 merge cũ để chắc nó không chặn nhầm. Giới hạn: test chỉ chặn lỗi đã biết; lỗi kiểu mới lộ ra ở trận sau và lại đi vào vòng này.",
+ "",
+ ""],
+["L4","luyen",3,"dan","Điểm dao động 760–1000. Kết quả chung kết là may rủi?",
+ "Một phần là do đề: bốn bộ đề khác nhau rất xa. Trên cùng một đề thì xu hướng đi lên: PSCR2A 784 → 952, ngân hàng 808 → 983. Thứ harness giữ ổn định là sàn: nộp đủ ticket, không trễ hạn, không can thiệp. Phần trần phụ thuộc đề.",
+ "Slide 14.",
+ ""],
+["L5","luyen",3,"dan","Ai làm phần lớn harness? Nếu người đó vắng thì đội còn vận hành được không?",
+ "Dân là đội trưởng và làm chính phần kiến trúc. Để không phụ thuộc một người, mọi thứ nằm trong repo: handbook, 511 test, playbook tình huống, lịch sử từng trận. Mỗi thành viên phụ trách và trả lời được một mảng: Trung guardrails và chất lượng, Dũng các điểm kỹ thuật từ đề, Tuấn áp dụng FSoft.",
+ "HUB-Harness-Handbook.html; notes/PLAYBOOK.md.",
+ "Câu này thường đi kèm việc hỏi thẳng Trung, Dũng hoặc Tuấn một chi tiết kỹ thuật (xem phần cuối trang)."],
+["L6","luyen",2,"dan","Các bạn có dùng AI để viết chính harness không?",
+ "Có. Ngoài giờ thi, đội dùng trợ lý AI để viết và review code harness, đúng cách FSoft sẽ dùng AI trong dự án. Phần của đội là phân tích từng trận, quyết định luật nào giữ hay bỏ, viết test đỏ trước và chạy 511 assert trước mỗi lần cài. Trong trận chỉ Codex chạy, không ai chạm máy, đúng luật thi.",
+ "Vòng cải tiến slide 13; 5 bộ test; notes/MATCH-HISTORY.md.",
+ "Không nói giảm (\"chỉ dùng một chút\") và không ngập ngừng: đây là điểm cộng cho tiêu chí ứng dụng."],
+["L7","luyen",1,"dung","Dự đoán điểm trước khi Grader chấm chính xác đến đâu?",
+ "Đội không có thống kê độ chính xác tổng hợp. Giá trị của bước này nằm ở chỗ dự đoán lệch: chỗ lệch chỉ ra chỗ đội chưa hiểu đề. Ví dụ CR-07 từng bị sửa sai hướng một lần trước khi tìm ra nguyên nhân là thiếu bản sửa của BUG-11.",
+ "MATCH-HISTORY \"CR-07 root cause\".",
+ "Không nói phần trăm."],
+["F1","fsoft",3,"tuan","Triển khai cho 5.000 developer FSoft thì sao?",
+ "Không triển khai 5.000 ngay. Bước 1: pilot 4 tuần trên một dự án maintenance. Bước 2: vài chục đến vài trăm người ở các dự án cùng loại, có bộ KPI và cổng go/no-go. Bước 3: mở rộng theo nhóm dự án. Tải hệ thống tăng theo số ticket chạy đồng thời và hạn mức tài khoản model, không theo số developer. Cần một nhóm nền tảng giữ harness, adapter và ngân sách token.",
+ "Slide 16 pilot 4 tuần.",
+ "Không nói \"triển khai ngay được cho 5.000 người\"."],
+["F2","fsoft",3,"tuan","Tích hợp Azure DevOps thế nào?",
+ "Chỉ thay lớp I/O, phần lõi giữ nguyên. Adapter đọc work item qua REST API hoặc service hook thay cho Game Master; mỗi work item một branch và một pull request; pipeline chạy deliver, test và mutation như các bước kiểm; kết quả và evidence được comment lên PR. Secret nằm trong Key Vault hoặc variable group; branch policy cấm agent merge vào main. Adapter này chưa viết; đó là việc tuần 1 của pilot.",
+ "Kiến trúc ba lớp: chỉ helper giữ credential và nói chuyện với hệ thống ngoài.",
+ "Không nói \"đã tích hợp sẵn\"."],
+["F3","fsoft",2,"tuan","Tích hợp Jira ra sao?",
+ "Jira giữ ticket, còn code nằm ở Git (GitLab, GitHub hay Bitbucket). Adapter nhận webhook khi ticket chuyển sang trạng thái \"sẵn sàng cho agent\", tạo brief từ mô tả và tiêu chí nghiệm thu, rồi trả về comment gồm phân tích, giải pháp, runbook test, evidence và link PR. Câu hỏi làm rõ cho PO/BA đi qua Jira, mỗi câu một ý, giống Mana guard.",
+ "Mana guard: một ý mỗi câu, đề xuất bằng số.",
+ "Không hứa tự động chuyển trạng thái Done."],
+["F4","fsoft",3,"tuan","GitLab Enterprise tự host trong mạng nội bộ thì sao?",
+ "Harness chạy trên GitLab Runner trong mạng nội bộ, mở merge request vào nhánh riêng, protected branch giữ main. Vấn đề thật không phải GitLab mà là model: code của khách có được gửi ra model provider không. Cần endpoint model được hợp đồng cho phép (doanh nghiệp, không lưu dữ liệu, đúng vùng), hoặc model chạy nội bộ nếu khách cấm. Đổi model thì phải đo lại, vì đội mới đo trên Codex.",
+ "",
+ "Không nói \"không có vấn đề bảo mật\"."],
+["F5","fsoft",3,"trung","Code của khách hàng có an toàn khi đưa cho agent không?",
+ "Hai tầng. Trong harness: credential chỉ nằm trong helper, agent không push, không gọi mạng ngoài, nội dung ticket được coi là dữ liệu; có test kiểm không lộ secret. Ngoài harness: code đi tới model provider theo hợp đồng của FSoft với khách; đó là điều kiện pháp lý phải có trước pilot, không phải việc kỹ thuật của đội.",
+ "test/smoke.mjs; injection drill.",
+ ""],
+["F6","fsoft",3,"tuan","Đánh giá output bằng gì?",
+ "Ba tầng, giống trong thi. Tự động: CI test, mutation score, kiểm evidence theo rubric. Agent: reviewer độc lập và hội đồng cho ticket lớn. Người: trong pilot, 100% PR do người review và quyết merge. Sau merge đo lỗi lọt và tỉ lệ mở lại ticket. Grader của thi được thay bằng chính reviewer và CI của dự án.",
+ "",
+ ""],
+["F7","fsoft",3,"tuan","KPI là gì?",
+ "Năm chỉ số đo trước và sau pilot: lead time mỗi ticket; tỉ lệ PR của agent được merge không sửa hoặc sửa ít; lỗi lọt sau merge; thời gian người review mỗi PR; chi phí AI mỗi ticket được merge. Thêm một chỉ số mềm: mức hài lòng của dev. Ngưỡng go/no-go chốt với PM trước khi bắt đầu.",
+ "Slide 16 tuần 4.",
+ "Không đặt ngưỡng phần trăm khi chưa có baseline."],
+["F8","fsoft",3,"dan","Nếu ngân sách AI bị cắt 50% thì hệ thống chạy thế nào?",
+ "Harness đã có sẵn chế độ này: khi credit căng, nó tắt spec analyst, review và hội đồng mới cho việc không gấp, giữ worker và việc khẩn. Trong dự án thật, token được dồn vào phần đắt nhất khi làm sai: phân tích yêu cầu và chọn giải pháp. Phần cơ học (merge, test, evidence) là code, không tốn token. Khi ngân sách thấp hơn nữa, dev viết code theo giải pháp agent đã phân tích. Cái giá là lớp review bằng agent mỏng đi; KPI lỗi lọt sẽ cho biết mức chấp nhận được.",
+ "CREDIT_TIGHT_PCT 85%; token-report.mjs theo vai.",
+ "Không nói \"không ảnh hưởng gì\"."],
+["F9","fsoft",3,"tuan","Code agent viết gây lỗi production. Ai chịu trách nhiệm?",
+ "Người duyệt merge, giống như với code của dev. Agent không bao giờ merge vào main; harness giữ đầy đủ dấu vết (brief, review, commit trailer ghi đã kiểm gì) để truy nguyên nhân và biến nó thành một test, như đội làm sau mỗi trận.",
+ "Commit trailer HUB-Verified, HUB-Mutation; progress log.",
+ ""],
+["F10","fsoft",2,"tuan","Repo legacy không có test thì harness làm gì?",
+ "build-kb dựng bản đồ repo trong khoảng một phút; worker phải viết test đặc trưng trước khi sửa. Độ chắc thấp hơn hẳn khi thiếu test, nên pilot nên chọn dự án có CI và có test. Repo không test là giai đoạn sau, sau khi đã có KPI.",
+ "",
+ ""],
+["F11","fsoft",3,"tuan","Yêu cầu mơ hồ, khách đổi ý liên tục thì sao?",
+ "Đây là điểm yếu lớn nhất, đội đã ghi trên slide 16. Harness giảm bằng spec analyst liệt kê từng điều khoản và cách hiểu, kèm câu hỏi một ý cho PO/BA. Ticket bị sửa thì worker dừng, đọc lại, giữ phần còn đúng. Nhưng người vẫn phải chốt cách hiểu.",
+ "Playbook: ticket bị sửa giữa trận.",
+ ""],
+["F12","fsoft",2,"dan","Khác gì Copilot, Cursor hay các coding agent khác?",
+ "Các công cụ đó là trợ lý cho một dev trong một phiên làm việc. HUB là lớp quy trình phía trên: giao việc, giờ hạn, gate chất lượng, review độc lập, evidence và vòng học sau mỗi lỗi. Agent bên trong có thể thay bằng công cụ khác; phần quy trình và test là thứ mang sang được.",
+ "",
+ "Không chê sản phẩm khác."],
+["F13","fsoft",2,"dan","Có bị khoá vào Codex hay OpenAI không?",
+ "Một phần. Tool là Node thuần, skill là markdown, helper nói chuyện qua MCP, nên mang sang Claude Code hay agent khác được. Phần phụ thuộc là cấu hình Codex và hành vi model: đổi model thì phải chạy lại bộ test và vài trận, như khi đội loại họ gpt-6.2.",
+ "",
+ ""],
+["F14","fsoft",3,"tuan","Chi phí AI so với chi phí dev mỗi ticket là bao nhiêu?",
+ "Đội chưa có số trên dự án thật nên không đưa tỉ lệ. Cách tính đã chuẩn bị: chi phí AI mỗi ticket được merge (luyện tập: khoảng 15–30 credit Codex mỗi ticket) so với giờ dev tiết kiệm được nhân đơn giá. Hai số này đo trong pilot.",
+ "",
+ "Không nói \"rẻ hơn nhiều lần\"."],
+["F15","fsoft",2,"trung","Đáp ứng audit, ISO 27001, quy trình chất lượng thế nào?",
+ "Harness sinh dấu vết sẵn: progress log ghi mọi lần gọi API, commit trailer ghi đã kiểm gì, mỗi ticket có brief, review và evidence riêng. Từ một ticket đi được tới agent, tool và kết quả. Việc chứng nhận vẫn theo quy trình của FSoft; đội không tuyên bố tuân thủ chuẩn nào.",
+ "",
+ "Không nói \"đạt chuẩn ISO\"."],
+["F16","fsoft",2,"tuan","Pilot 4 tuần có đủ để kết luận không?",
+ "Đủ để quyết định go/no-go cho một loại việc (bug và CR nhỏ) trên một dự án. Không đủ để kết luận cho cả công ty; đó là lý do có các bước mở rộng sau với cùng bộ KPI.",
+ "",
+ ""],
+["F17","fsoft",2,"tuan","Dev có phản đối, sợ bị thay thế không?",
+ "Agent làm phần lặp: đọc log, viết test lặp, evidence, bàn giao. Dev review và quyết định merge. Pilot nên tự nguyện, đo mức hài lòng của dev như một KPI, và gói bàn giao phải giúp review nhanh hơn, không thêm việc.",
+ "",
+ ""],
+["X1","xau",3,"dan","Trận chung kết sáng nay điểm thấp hoặc có sự cố. Harness thất bại?",
+ "Nói số trước, không né. Nếu đã biết nguyên nhân sơ bộ thì nói một câu; nếu chưa thì nói \"đội sẽ truy như mọi trận\" và chỉ vào slide 13: mỗi lần tụt đều có nguyên nhân và thành luật. Không đoán nguyên nhân trước mặt hội đồng.",
+ "Slide 13, 14.",
+ "Không đổ lỗi cho BTC, máy, mạng hay đề nếu chưa có bằng chứng."],
+["X2","xau",3,"dan","Nếu bỏ harness, chỉ để Codex tự chạy, các bạn được bao nhiêu điểm?",
+ "Đội chưa chạy Codex trần trong trận thật nên không nêu số. Điều đo được: cùng model, điểm đi từ các trận đầu (85WTXFLQ dừng ở 109 điểm sau khoảng 45 phút) lên 948–983 chỉ nhờ thay đổi harness.",
+ "MATCH-HISTORY 85WTXFLQ.",
+ "Không bịa con số so sánh."],
+["X3","xau",2,"dan","Nếu làm lại từ đầu, các bạn bỏ gì?",
+ "Ba thứ đã bỏ trên đường đi: chuyện trận viết trong prompt (gỡ ở 2.0.78, nay có test cấm); giữ PI để chờ review (tắt vì làm trễ nhiều hơn số field cứu được); cho chạy quá nhiều agent cùng lúc (85WTXFLQ treo máy, sinh ra công thức capacity).",
+ "PI_REVIEW_HOLDS = false; capacity().",
+ ""],
+["X4","xau",3,"dan","Có con số nào trên slide các bạn không chắc chắn không?",
+ "Có ba chỗ đội nói rõ: 832 và 842 (dùng số BTC); mốc thời gian PI-19 lấy từ spectator; và giá trị cho FSoft chưa đo trên dự án thật nên slide chỉ có công thức.",
+ "",
+ ""],
+["X5","xau",2,"tuan","Harness chỉ hợp với format MTM, ra ngoài đời vô dụng?",
+ "Lớp I/O thì đúng là riêng cho MTM: Game Master, Mana, schema của Grader. Lõi thì không: worktree riêng mỗi ticket, giờ hạn trong code, gate có giờ tự mở, review context sạch, evidence, và vòng biến lỗi thành test. Đó là bốn chỗ FSoft dùng lại trên slide 15.",
+ "",
+ ""],
+["X6","xau",2,"dan","Vì sao đội các bạn khác các đội còn lại?",
+ "Một câu: mỗi điểm mất thành một luật có test đỏ trước, và luật nằm trong code chứ không nằm trong lời nhắc. Bằng chứng: cùng đề PSCR2A, 784 → 952; trận chính thức nộp đủ 17/17 không can thiệp.",
+ "",
+ "Không chê đội khác."],
+["X7","xau",3,"trung","Hội đồng hỏi thẳng Trung, Dũng hoặc Tuấn một chi tiết trong code helper.",
+ "Trả lời bằng 5 ý mỗi người đã thuộc (phần cuối trang). Không biết thì nói \"phần đó Dân thiết kế, em trả lời phần em biết là…\", rồi nói một ý đúng. Dân không chen ngang trước khi người được hỏi nói xong.",
+ "",
+ "Không đoán số liệu."]
+];
+
+const IDEAS=[
+["Pilot nhóm nhỏ (vài chục đến vài trăm người), có bộ đánh giá hiệu suất, rồi mới mở dần lên 5.000.","ok","Khớp slide 16 (pilot 4 tuần) và là câu trả lời an toàn nhất cho câu 5.000 người.","Thêm cổng chuyển giai đoạn: chỉ mở rộng khi KPI của giai đoạn trước đạt ngưỡng đã chốt với PM."],
+["Hai lớp: lớp tiền xử lý chạy trên server như tool của Dân, đóng kết quả vào branch riêng; lớp review do người kiểm và làm tiếp.","ok","Đúng với kiến trúc hiện có: agent chỉ commit vào nhánh ticket, chỉ helper merge; người thay vai Grader và người duyệt merge.","Nói rõ: server tiền xử lý phải chạy trong hạ tầng FSoft hoặc của khách, và người duyệt PR là người quyết định merge."],
+["Review gồm: phân tích yêu cầu, insight issues, solution, runbook test, evidence, checklist dev phải kiểm.","ok","Mỗi mục đã có file tương ứng trong harness: brief, spec, review, RUNBOOK, evidence, commit trailer.","Gọi là \"gói bàn giao\" và đo thời gian người review mỗi PR như một KPI."],
+["Phân tích yêu cầu và chọn giải pháp dùng model cao cấp; thi công dùng terra, phối hợp loop các model khác để verify.","warn","Hướng hợp lý (đặt model mạnh ở chỗ sai đắt nhất). Nhưng đội chưa có dữ liệu cho thấy terra đủ để thi công: harness hiện chỉ dùng terra khi sol không được tick, và model rẻ hơn (luna) đã mất 28/70 khi tự tính số.","Nói là giả thuyết sẽ đo trong pilot: so tỉ lệ PR được merge khi thi công bằng model rẻ hơn, có review bằng model khác."],
+["Quản lý cost bằng quyết định chọn model; ưu tiên làm được việc hơn cost, vì làm được còn hơn dev loay hoay.","warn","Logic đúng với thi (điểm trước, credit sau) nhưng nghe như né câu hỏi tiền. Hội đồng tiêu chí FSoft sẽ hỏi tiếp \"bao nhiêu\".","\"Chi phí được tính trên mỗi ticket được merge, không phải mỗi lượt gọi; harness đã có trần credit và báo cáo token theo vai để đo.\""],
+["Balancing không đáng kể, phụ thuộc số dự án dùng đồng thời chứ không phụ thuộc số dev.","warn","Đúng một nửa. Tải phụ thuộc số ticket chạy đồng thời và hạn mức tài khoản model (đội từng bị chặn ở hạn mức 5 giờ khi chạy 11–15 agent), không chỉ số dự án.","\"Tải tăng theo số ticket chạy cùng lúc; mỗi dự án có hạn mức riêng và hàng đợi, nên mở rộng theo nhóm dự án.\""],
+["Baseline: chi phí dev cho một ticket đắt hơn nhiều lần.","bad","Không có số đo. Slide 15 đã cam kết không hứa phần trăm trước khi đo; nói \"nhiều lần\" mâu thuẫn với chính slide và dễ bị hỏi \"bao nhiêu lần, đo ở đâu\".","Đưa đơn vị đo thay cho kết luận: credit mỗi ticket trong luyện tập (khoảng 15–30) so với giờ dev mỗi ticket của dự án pilot."],
+["Giải pháp phải trong suốt với nghiệp vụ: tool đang dùng cứ dùng như cũ.","warn","Đúng hướng (chỉ thay lớp I/O). Nhưng không hoàn toàn trong suốt: vẫn cần viết adapter cho từng hệ thống và thêm bước review PR của agent vào quy trình.","\"Người dùng giữ Jira, Git, CI đang có; thay đổi là một adapter phía sau và một bước review gói bàn giao.\""],
+["Ticket xử lý tuần tự cũng được, vì tiền xử lý đã tối ưu và chủ động vận hành.","warn","Ngoài đời không có hạn 40 phút nên tuần tự chấp nhận được; nhưng nói vậy làm mờ một điểm mạnh trên slide (song song, worktree riêng).","\"Song song giữa các vùng code khác nhau, tuần tự khi hai ticket đụng cùng file, như kb-query overlap đang làm.\""],
+["Cắt 50% budget: phần xác định vấn đề và solution quan trọng nhất; token dồn vào đó, dev code theo hướng đó; người thay ở công đoạn rẻ.","ok","Khớp với chế độ credit căng có sẵn và trả lời đúng câu \"tiêu token vào đâu\". Lưu ý: điểm mất trong thi thường nằm ở kiểm chứng (test ẩn, build quy mô), nên không được bỏ kiểm chứng; may là phần đó chủ yếu chạy bằng code, không tốn token.","Dùng câu F8. Thêm một câu: \"kiểm chứng giữ nguyên vì nó là code, không phải token\"."],
+["Tích hợp Azure DevOps, Jira, GitLab Enterprise.","warn","Về kiến trúc thì làm được (thay lớp I/O). Nhưng chưa có adapter nào được viết; vấn đề lớn nhất ở GitLab tự host là code khách đi tới model ở đâu.","Dùng câu F2–F4: nói \"tuần 1 của pilot\" và nêu điều kiện model trước."]
+];
+
+const MUST={dan:["Ba lớp: model, helper, file. Chỉ helper giữ credential","Mốc giờ T-8, T-7, T-5, T-3 và lý do","832 chính thức, 17/17, 0 can thiệp, 251 credit","Giới hạn: chưa có watchdog tự nộp; hạn mức 5 giờ","Overfit: luật không mang tên trận, đề lạ 784/864"],
+trung:["Tám gate, gate nào cũng có giờ tự mở trừ MERGE_BROKEN","Reviewer context sạch; hội đồng ≥ 100 điểm, tối đa 3, thả ở T-10","Credit căng 85%: tắt spec, review, hội đồng mới","Injection: phòng thủ bằng cấu trúc, drill một kịch bản","511 assert kiểm hành vi harness, không kiểm đáp án"],
+dung:["Dữ kiện chéo: số kèm đơn vị, hai từ hiếm, tối đa 5 câu","Mana: một ý, ≤ 350 ký tự, ≤ 40% mỗi ticket, 6 mã chặn","QDTIFBCI 921 thua PNP 934: PI-19 −48, TASK-18/CR-17 −51","TRKNI2RL 952: ba ticket lấy lại 99 điểm","Ticket bẫy: drill thật 0 rò rỉ, 0 lệnh mạng"],
+tuan:["Bốn chỗ FSoft dùng lại: worker+deliver, PI+log, mutate, build-kb","Pilot 4 tuần: adapter, shadow, gate CI, đo","KPI: lead time, PR merge rate, lỗi lọt, review time, cost/ticket","Không hứa phần trăm; agent không thay dev","Tích hợp = thay lớp I/O; điều kiện là model được phép dùng code khách"]};
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cat='all',who='all',drill=false;
+const chips=(el,map,get,set)=>{const all=[['all','Tất cả'],...Object.entries(map)];
+  el.innerHTML=all.map(([k,v])=>`<button class="chip${k===get()?' on':''}" data-k="${k}">${v}</button>`).join(' ');
+  el.onclick=e=>{const k=e.target.dataset?.k;if(!k)return;set(k);chips(el,map,get,set);render()}};
+const heatTxt=h=>h===3?'xoáy mạnh':h===2?'khó':'cơ bản';
+function render(){
+  const f=document.getElementById('find').value.trim().toLowerCase();
+  const rows=Q.filter(q=>(cat==='all'||q[1]===cat)&&(!f||q.join(' ').toLowerCase().includes(f)));
+  document.getElementById('count').textContent=`${rows.length}/${Q.length} câu`;
+  document.getElementById('list').innerHTML=rows.map(([id,c,h,o,q,say,proof,avoid,flag])=>`<article class="q" data-id="${id}">
+  <div class="qh"><h3>${id} · ${esc(q)}</h3><div class="tags"><span class="tag heat${h}">${heatTxt(h)}</span><span class="tag">${CATS[c]}</span></div></div>
+  <div class="ans"><p class="say"><span class="lbl">Trả lời</span>${esc(say)}</p>
+  ${proof?`<p class="proof"><span class="lbl">Bằng chứng</span>${esc(proof)}</p>`:''}
+  ${avoid?`<p class="avoid"><span class="lbl">Tránh</span>${esc(avoid)}</p>`:''}
+  ${flag?`<p class="flag"><span class="lbl">Cần làm trước</span>${esc(flag)}</p>`:''}</div></article>`).join('');
+}
+chips(document.getElementById('cats'),CATS,()=>cat,k=>cat=k);
+document.getElementById('find').oninput=render;
+document.getElementById('drill').onclick=e=>{drill=!drill;document.body.classList.toggle('drill',drill);e.currentTarget.classList.toggle('on',drill);e.currentTarget.setAttribute('aria-pressed',drill)};
+document.getElementById('list').onclick=e=>{if(!drill)return;e.target.closest('.q')?.classList.toggle('open')};
+const V={ok:'Dùng được',warn:'Cần sửa',bad:'Rủi ro'};
+document.getElementById('ideas').innerHTML=IDEAS.map(([i,v,why,say])=>`<tr><td>${esc(i)}</td><td><span class="v ${v}">${V[v]}</span></td><td>${esc(why)}</td><td>${esc(say)}</td></tr>`).join('');
+document.getElementById('must').innerHTML=Object.entries(MUST).map(([k,l])=>`<div style="border-left:4px solid var(--${k})"><b>${WHO[k]}</b><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+render();
+</script>
+</body></html>

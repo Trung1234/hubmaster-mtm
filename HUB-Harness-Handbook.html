@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUB Harness Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --sunk:#eef1f5; --line:#d9dee6;
+  --fg:#18202b; --muted:#5a6472; --accent:#2457c5; --accent-soft:#e6eefc;
+  --warn:#a8650a; --warn-soft:#fdf2e1; --bad:#b4322b; --bad-soft:#fbe9e7; --good:#237a46; --good-soft:#e5f4ea;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151b; --surface:#171c24; --sunk:#1d2430; --line:#2c3543;
+  --fg:#e4e8ee; --muted:#9aa5b4; --accent:#7ea6ff; --accent-soft:#1c2a47;
+  --warn:#f0b35a; --warn-soft:#33270f; --bad:#f08a80; --bad-soft:#3a1d1a; --good:#6fcf94; --good-soft:#15301f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151b; --surface:#171c24; --sunk:#1d2430; --line:#2c3543;
+  --fg:#e4e8ee; --muted:#9aa5b4; --accent:#7ea6ff; --accent-soft:#1c2a47;
+  --warn:#f0b35a; --warn-soft:#33270f; --bad:#f08a80; --bad-soft:#3a1d1a; --good:#6fcf94; --good-soft:#15301f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 var(--f-body);padding:0 16px 64px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}}
+.toc{position:sticky;top:0;align-self:start;padding-top:40px;max-height:100vh;overflow:auto;font-size:13px}
+.toc b{display:block;font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid var(--line)}
+.toc a:hover,.toc a:focus-visible{color:var(--accent);border-left-color:var(--accent);outline:none}
+main{min-width:0;padding-top:40px}
+header.doc{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+h1{font:700 clamp(28px,4.4vw,40px)/1.15 var(--f-display);margin:0 0 8px;letter-spacing:-.01em}
+.byline{color:var(--muted);font-size:13px}
+h2{font:600 24px/1.25 var(--f-display);margin:44px 0 10px;scroll-margin-top:16px}
+h3{font:600 17px/1.3 var(--f-display);margin:26px 0 8px;scroll-margin-top:16px}
+p,li{max-width:76ch}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{font:13px var(--f-mono);background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font:12.5px/1.55 var(--f-mono);background:var(--sunk);padding:12px 14px;border-radius:8px;overflow-x:auto;margin:0 0 14px}
+pre code{background:none;padding:0}
+.lead{font-size:16.5px;max-width:72ch}
+.tbl{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.p-good{background:var(--good-soft);color:var(--good)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-bad{background:var(--bad-soft);color:var(--bad)}.p-info{background:var(--accent-soft);color:var(--accent)}
+.callout{border-radius:8px;padding:12px 16px;margin:0 0 16px;max-width:78ch;background:var(--accent-soft)}
+.callout.bad{background:var(--bad-soft)}.callout.warn{background:var(--warn-soft)}.callout.good{background:var(--good-soft)}
+.callout b.t{display:block;margin-bottom:2px}
+.callout.bad b.t{color:var(--bad)}.callout.warn b.t{color:var(--warn)}.callout.good b.t{color:var(--good)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.stat .v{font:700 26px var(--f-display);font-variant-numeric:tabular-nums}
+.stat .k{font-size:12.5px;color:var(--muted)}
+.layers{display:grid;gap:8px;max-width:820px;margin-bottom:16px}
+.box{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 14px}
+.box.hl{border-color:var(--accent);background:var(--accent-soft)}
+.box b{display:block;font-size:14px}
+.box small{display:block;color:var(--muted);font:12px/1.5 var(--f-mono)}
+.down{color:var(--muted);font-size:12px;padding-left:18px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 14px}
+.flow .box{flex:1 1 120px;min-width:0}
+.flow .arr{align-self:center;color:var(--muted)}
+.tool{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 18px 6px;margin:0 0 14px}
+.tool h3{margin:0 0 4px;font-family:var(--f-mono);font-size:15px}
+.tool .meta{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.tool dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 14px;margin:0 0 10px}
+.tool dt{font-weight:600;font-size:13px;color:var(--muted)}
+.tool dd{margin:0}
+@media (max-width:640px){.tool dl{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--accent)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Mục lục">
+  <b>Tổng quan</b>
+  <a href="#overview">Harness là gì</a>
+  <a href="#arch">Kiến trúc ba lớp</a>
+  <a href="#roles">5 vai agent</a>
+  <a href="#helper">Helper mtm_hub</a>
+  <b>Một trận</b>
+  <a href="#lifecycle">Vòng đời trận</a>
+  <a href="#clock">Mốc giờ và gate</a>
+  <a href="#internals">Bên trong helper</a>
+  <a href="#facts">Dữ kiện chéo</a>
+  <a href="#council">Hội đồng</a>
+  <a href="#stakeholder">Stakeholder và Mana</a>
+  <b>Tool tự dựng</b>
+  <a href="#t-prep">Prep và môi trường</a>
+  <a href="#t-work">Làm ticket</a>
+  <a href="#t-quality">Kiểm chất lượng</a>
+  <a href="#t-data">Dữ liệu công ty và log</a>
+  <a href="#t-ops">Vận hành và cài đặt</a>
+  <b>Tham chiếu</b>
+  <a href="#codex">Cấu hình Codex</a>
+  <a href="#external">Tool bên ngoài</a>
+  <a href="#files">File và state</a>
+  <a href="#tests">Test hồi quy</a>
+  <a href="#playbook">Playbook tình huống</a>
+  <a href="#changes">Thay đổi 2.0.73 → 2.0.90</a>
+</nav>
+
+<main>
+<header class="doc">
+  <h1>HUB Harness Handbook</h1>
+  <p class="lead">Handbook mô tả harness của HUB: các thành phần, cách một trận chạy, từng tool và script đội tự viết làm gì bên trong, và những công cụ bên ngoài mà harness dùng. Mọi số dòng và tên hằng số lấy từ code pack <b>2.0.90</b> (cập nhật 4/12/2026); đường dẫn tính từ thư mục pack. Những gì đổi so với bản 2.0.72 nằm ở mục <a href="#changes">Thay đổi 2.0.73 → 2.0.90</a>.</p>
+</header>
+
+<section id="overview">
+<h2>Harness là gì</h2>
+<p>Harness là bộ khung biến Codex thành một đội agent tự vận hành suốt 40 phút thi mà không ai chạm vào máy. MTM Player khởi động agent gốc <code>team_orchestrator</code> và gửi cho nó các frame của trận (PREPARE_GAME, START_GAME, RESUME). Từ đó mọi việc chạy tự động tới cuối trận.</p>
+<div class="stats">
+  <div class="stat"><div class="v">2.0.90</div><div class="k">phiên bản pack, protocolVersion 4, provider codex</div></div>
+  <div class="stat"><div class="v">5</div><div class="k">vai agent, mỗi vai một file <code>agents/*.toml</code></div></div>
+  <div class="stat"><div class="v">5</div><div class="k">skill, cộng 7 playbook stack trong <code>docs/stacks/</code></div></div>
+  <div class="stat"><div class="v">12</div><div class="k">tool MCP của helper <code>mtm_hub</code></div></div>
+  <div class="stat"><div class="v">21</div><div class="k">tool tự viết trong <code>src/tools</code> và <code>rubric.mjs</code></div></div>
+  <div class="stat"><div class="v">8</div><div class="k">gate giữ bài, gate nào giữ được cũng có giờ tự mở</div></div>
+  <div class="stat"><div class="v">511</div><div class="k">assert trong 5 bộ test hồi quy</div></div>
+</div>
+<p><b>Ba nguyên tắc</b> (dải "Model suy nghĩ · Code giữ giờ · File nối mọi thứ" trên deck):</p>
+<ul>
+  <li><b>Model suy nghĩ:</b> đọc đề, viết code, viết test, tính đáp án.</li>
+  <li><b>Code giữ giờ:</b> deadline, nộp bài, gate, Mana và quyền nằm trong code của helper, không nằm trong lời nhắc.</li>
+  <li><b>File nối mọi thứ:</b> KB, brief, plan, review và receipt nằm trên đĩa; agent hay helper khởi động lại vẫn đọc được và làm tiếp.</li>
+</ul>
+</section>
+
+<section id="arch">
+<h2>Kiến trúc ba lớp</h2>
+<div class="layers">
+  <div class="box"><b>Lớp model: Codex agent</b><small>team_orchestrator → ticket_worker · ticket_reviewer · pi_responder · env_builder (spec analyst và hội đồng là ticket_reviewer chạy với brief riêng)</small></div>
+  <div class="down">↓ gọi tool MCP, đọc/ghi file trong worktree riêng; cần dữ liệu công ty thì ghi file request</div>
+  <div class="box hl"><b>Lớp helper: mtm_hub (bin/runtime-server.mjs + src/runtime-session.mjs)</b><small>đồng hồ · slot · brief · dữ kiện chéo · gate · hội đồng · merge · nộp bài · Game Master I/O · company tools · Mana guard · log harvest</small></div>
+  <div class="down">↓ HTTP tới Game Master (REST và MCP <code>/api/v1/mcp/&lt;matchId&gt;</code>); git trên checkout chính</div>
+  <div class="box"><b>Lớp file và hệ thống ngoài</b><small>kb/ · backlog/&lt;ID&gt;.* · plan.md · decisions.md · receipt · logs-corpus.json · Git remote · Game Master · Docker DB</small></div>
+</div>
+<p>Chỉ helper nói chuyện với Game Master và giữ credential (cookie đăng nhập và API key nằm trong bộ nhớ; <code>configure_session</code> từ chối frame START/RESUME thiếu key với mã <code>API_KEY_MISSING</code>). Agent không push, không nộp bài; chúng chỉ commit trên nhánh <code>ticket/&lt;ID&gt;</code> trong worktree của mình. Helper merge vào main, chạy gate rồi nộp.</p>
+</section>
+
+<section id="roles">
+<h2>5 vai agent</h2>
+<div class="tbl"><table>
+<thead><tr><th>Vai</th><th>File</th><th>Model, mức suy luận</th><th>Skill</th><th>Làm gì · không được làm gì</th></tr></thead>
+<tbody>
+<tr><td>team_orchestrator</td><td><code>agents/team-orchestrator.toml</code></td><td>Model Player chọn lúc Init (đội dùng gpt-6.1-sol)</td><td>game-preparation, team-orchestrator</td><td>Prep, gọi <code>configure_session</code> và <code>prepare_wave</code> ngay khi START (trước khi đọc file nào), spawn agent theo đối số helper trả về, phản ứng khi ticket đổi. Không tự viết code ticket.</td></tr>
+<tr><td>ticket_worker</td><td><code>agents/ticket-worker.toml</code></td><td>gpt-6.1-sol; medium, helper nâng lên high cho ticket ≥ 60 điểm không có deadline riêng khi credit chưa căng</td><td>ticket-delivery</td><td>Một ticket trong một worktree: sửa, test, evidence, <code>submit.json</code>, commit qua <code>deliver.mjs</code>. Không push, không nộp.</td></tr>
+<tr><td>ticket_reviewer</td><td><code>agents/ticket-reviewer.toml</code></td><td>File toml: gpt-6.1-sol, high. Helper spawn với effort medium; ticket không phải PI dùng gpt-6-astra nếu được tick</td><td>ticket-review</td><td>Bốn chế độ theo brief: <b>diff</b> (đọc commit của worker), <b>independent</b> (tự tính lại đáp án, không nhìn code worker), <b>spec</b> (đọc tiêu chuẩn song song với worker), <b>council</b> (hội đồng, xem dưới). Ghi PASS/FIX. Chỉ đọc. Không FIX vì test đã đỏ trên main trước thay đổi, không đẩy worker về số mặc định của code.</td></tr>
+<tr><td>pi_responder</td><td><code>agents/pi-responder.toml</code></td><td>gpt-6.1-sol, medium</td><td>incident-response</td><td>PI (sự cố production): lệnh đầu đọc brief, ticket, dữ liệu công ty và skill cùng lúc; tái hiện, hotfix nhỏ nhất, deliver. Điều tra thì áp từng điều khoản luật công ty thành bộ lọc (<code>evidence/filters.json</code>). PI xếp hạng theo thứ tự nộp.</td></tr>
+<tr><td>env_builder</td><td><code>agents/env-builder.toml</code></td><td>gpt-6.1-sol, medium</td><td>(game-preparation)</td><td>Chạy nền sau READY: cài đặt, file env, service, migrate/seed, build, test baseline; ghi RUNBOOK.</td></tr>
+</tbody></table></div>
+<p><b>Chọn model</b> nằm trong code (<code>reviewModelFor</code> dòng 880, <code>chooseModel</code> dòng 890 của <code>runtime-session.mjs</code>): ưu tiên gpt-6.1-sol, rồi 6.1-terra, rồi 6-sol; luna không bao giờ viết code. <b>Không bao giờ dùng họ gpt-6.2</b>, kể cả khi được tick (9CUBGXPW: 6.2-sol trả lời START_GAME bằng một dòng từ chối, khoảng 150 lần).</p>
+<p><b>Mức suy luận</b> (dòng 1455): <code>medium</code> cho PI, ticket có deadline, ticket dưới 60 điểm hoặc khi credit căng; <code>high</code> cho phần còn lại. Mọi reviewer, spec analyst và hội đồng spawn với <code>medium</code>.</p>
+</section>
+
+<section id="helper">
+<h2>Helper mtm_hub: 12 tool MCP</h2>
+<p><code>bin/runtime-server.mjs</code> (132 dòng) là MCP server chạy qua stdio (JSON-RPC theo dòng); toàn bộ logic nằm ở <code>src/runtime-session.mjs</code> (khoảng 3.030 dòng). Codex nạp nó qua <code>config/codex.toml</code> với tên <code>mtm_hub</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Tool</th><th>Ai gọi</th><th>Làm gì</th></tr></thead>
+<tbody>
+<tr><td><code>configure_session</code></td><td>orchestrator</td><td>Nạp descriptor của frame (PREPARE_GAME_V2, START_GAME_V4, RESUME_*). Credential chỉ nằm trong bộ nhớ helper; API key phải được chép nguyên văn.</td></tr>
+<tr><td><code>login_match</code></td><td>orchestrator</td><td>Đăng nhập Game Master, giữ cookie trong bộ nhớ; chỉ trả về trạng thái.</td></tr>
+<tr><td><code>refresh_match</code></td><td>orchestrator</td><td>Trạng thái trận, thời gian còn lại, một dòng cho mỗi ticket, và danh sách thay đổi (REVEALED, REVISED, CLOSED, REMOVED).</td></tr>
+<tr><td><code>get_backlog</code></td><td>orchestrator</td><td>Dòng tóm tắt và đường dẫn file đầy đủ của một ticket.</td></tr>
+<tr><td><code>wait_for_update</code></td><td>orchestrator</td><td>Ngủ tới khi feed có sự kiện mới, tối đa 600 giây, poll nội bộ mỗi 2 giây. Trả về sự kiện, thay đổi, lệnh spawn kế tiếp, và các việc cần báo worker (<code>dependencyLanded</code>: dữ kiện mới, câu trả lời stakeholder, ticket phụ thuộc đã vào main, dev server hỏng; <code>endgame</code> ở T-7).</td></tr>
+<tr><td><code>start_work</code></td><td>orchestrator</td><td>Bắt đầu một ticket trên Game Master (mở submit template); lặp lại an toàn.</td></tr>
+<tr><td><code>prepare_wave</code></td><td>orchestrator</td><td>Chuẩn bị cả một đợt ticket: Start Work, tải dữ liệu công ty song song với tạo worktree (PI chỉ chờ 6 giây), viết brief, chọn model/effort, xếp thứ tự, trả về đối số <code>spawn_agent</code> hoàn chỉnh cho worker, reviewer, spec analyst và hội đồng. Gọi không đối số thì tự làm mới backlog.</td></tr>
+<tr><td><code>submit_work</code></td><td>helper / orchestrator</td><td>Nộp một ticket; lặp lại an toàn khi lỗi mạng (idempotent).</td></tr>
+<tr><td><code>integrate_and_submit</code></td><td>orchestrator</td><td>Merge nhánh ticket vào main, chạy các gate, rubric, push, nộp và ghi receipt.</td></tr>
+<tr><td><code>report_progress</code></td><td>orchestrator</td><td>Báo READY và tiến độ cho Player, theo schema <code>contracts/progress-event.schema.json</code>.</td></tr>
+<tr><td><code>company_tools_list</code></td><td>orchestrator</td><td>Liệt kê tool của hệ thống công ty khách (KB, QA data, logs, stakeholder…).</td></tr>
+<tr><td><code>company_tool_call</code></td><td>orchestrator (thay cho worker qua <code>company.mjs</code>)</td><td>Gọi một tool công ty. Với <code>ask_stakeholder</code>, Mana guard chạy trước; câu hỏi phải xếp hàng thì helper tự theo dõi và chuyển câu trả lời cho worker.</td></tr>
+</tbody></table></div>
+<p>Năm tool đọc (<code>refresh_match</code>, <code>get_backlog</code>, <code>wait_for_update</code>, <code>company_tools_list</code>, <code>company_tool_call</code>) được khai trong <code>codex.toml</code> để bỏ qua bước duyệt từng lượt gọi.</p>
+</section>
+
+<section id="lifecycle">
+<h2>Vòng đời một trận</h2>
+<h3>Prep (20 phút, không tính giờ thi)</h3>
+<div class="flow">
+  <div class="box hl"><b>quick-prep.mjs</b><small>git, clone, env, KB, toolchain, install, typecheck · ~60 s</small></div><div class="arr">→</div>
+  <div class="box"><b>report_progress READY</b><small>một lần, ~2 phút sau frame</small></div><div class="arr">→</div>
+  <div class="box"><b>Chạy nền</b><small>env_builder · worktree pool (3 tiến trình dựng slot 1–3, 4–6, 7–9 cùng lúc) · prep-intel --deep</small></div>
+</div>
+<h3>Trận (40 phút)</h3>
+<div class="flow">
+  <div class="box"><b>REVEALED</b><small>wait_for_update</small></div><div class="arr">→</div>
+  <div class="box hl"><b>prepare_wave</b><small>brief, dữ kiện chéo, model, slot, thứ tự</small></div><div class="arr">→</div>
+  <div class="box"><b>Worker</b><small>worktree riêng → deliver.mjs</small></div><div class="arr">→</div>
+  <div class="box"><b>Review</b><small>diff, independent, spec · hội đồng nếu đủ điều kiện</small></div><div class="arr">→</div>
+  <div class="box hl"><b>integrate_and_submit</b><small>merge · gate · rubric · nộp · receipt</small></div>
+</div>
+<ol>
+  <li><b>Phát hành:</b> khi đợt ticket mới hiện ra, <code>prepare_wave</code> chuẩn bị cả đợt. Thứ tự (dòng 1326): PI trước; rồi ticket có deadline hoặc ticket mà ticket có deadline khác cần, theo hạn sớm nhất; rồi ticket nặng (<code>[Heavy Task]</code>, ≥ 150 điểm hoặc ≥ 8 test case; không bao giờ bị bỏ hay hoãn); rồi theo điểm. Ticket vượt số slot xếp hàng, <code>wait_for_update</code> trả <code>spawnNext</code> khi có slot trống.</li>
+  <li><b>Brief:</b> mỗi ticket có <code>backlog/&lt;ID&gt;.brief.md</code> gồm ticket, deadline với COMMIT BY và FIRST FULL DELIVER BY (ticket không deadline: lúc mở + 15 phút), lệnh FINISH dựng sẵn, file dữ liệu công ty, log liên quan, DEPENDS ON, <b>FACTS IN OTHER TICKETS</b>, và các dòng luật: SCOPE (mọi loại đối tượng KB nêu mà luật có thể chạm, mỗi loại một test), SOURCES (số mặc định trong code không phải nguồn), MISSING VALUE, STAKEHOLDERS, HEAVY, GRADED SUITE, Migration…</li>
+  <li><b>Worker</b> làm việc trong <code>.hub-wt/&lt;ID&gt;</code>, kết thúc bằng <code>deliver.mjs</code> (một lệnh thay 4–8 bước). Ticket phụ thuộc vào main: helper nhắn worker <code>git merge ticket/&lt;ID&gt;</code>.</li>
+  <li><b>Review:</b> reviewer đọc diff, hoặc tính lại độc lập (PI điều tra, ticket chỉ trả lời, ticket có số đọc từ ảnh). FIX quay về đúng worker; bản sửa luôn được review lại. Ticket lớn có thêm <a href="#council">hội đồng</a>.</li>
+  <li><b>Tích hợp:</b> helper merge vào main, chạy gate, rubric, push, nộp, ghi receipt. Mỗi lần chỉ một tích hợp chạy (20–40 giây). Nếu một đợt ticket mới đang chờ trong feed, nó được phát trước.</li>
+  <li><b>Cuối trận:</b> T-7 không nhận việc mới, mọi worker deliver trước T-4; helper nộp mọi ticket còn mở theo các mốc giờ ở phần dưới; orchestrator chờ mỗi lần 10 phút, không kết thúc lượt sớm.</li>
+</ol>
+</section>
+
+<section id="clock">
+<h2>Mốc giờ và gate</h2>
+<h3>Cuối trận theo phút (trận 40 phút)</h3>
+<div class="flow">
+  <div class="box"><b>Phút 30 · T-10</b><small>hội đồng thả mọi ticket nó đang giữ</small></div><div class="arr">→</div>
+  <div class="box"><b>Phút 32 · T-8</b><small>mutation gate tự mở</small></div><div class="arr">→</div>
+  <div class="box hl"><b>Phút 33 · T-7</b><small>không nhận việc mới, deliver trước T-4</small></div><div class="arr">→</div>
+  <div class="box"><b>Phút 34 · T-6</b><small>lượt nộp cuối cho mọi ticket còn mở</small></div><div class="arr">→</div>
+  <div class="box"><b>Sát hạn mỗi ticket</b><small>T-5 bản xong · T-3 snapshot mỗi 20 s · merge hỏng nộp answers từ T-100 s</small></div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Hằng số (runtime-session.mjs, dòng 18–54)</th><th class="num">Giá trị</th><th>Ý nghĩa</th><th>Trận gốc</th></tr></thead>
+<tbody>
+<tr><td><code>DEADLINE_LEAD_MS</code></td><td class="num">300 s</td><td>T-5 trước deadline ticket: nộp bản deliver đã xong (DONE và review PASS)</td><td>26ZNLC8G</td></tr>
+<tr><td><code>FINAL_LEAD_MS</code></td><td class="num">120 s</td><td>Bản chưa xong (PARTIAL, FIX, review đang chạy) được chờ tới T-2</td><td>2XBGMPBF CR-24</td></tr>
+<tr><td><code>SNAPSHOT_LEAD_MS</code></td><td class="num">180 s</td><td>Không có bản xong: từ T-3 chụp worktree mỗi 20 giây và nộp bản chạy được</td><td>SC0E8AV2</td></tr>
+<tr><td><code>EMPTY_SNAPSHOT_HOLD_MS</code></td><td class="num">45 s</td><td>Snapshot mà field đáp án còn gần như trống thì chờ worker tới T-45 s</td><td>R06MZR7O TASK-26 (1/9 field, 2/30)</td></tr>
+<tr><td><code>FALLBACK_LEAD_MS</code></td><td class="num">100 s</td><td>Ticket merge hỏng (MERGE_BROKEN/CONFLICT): từ T-100 s nộp main cộng riêng thư mục answers</td><td>25V904LS CR-05 (−45)</td></tr>
+<tr><td><code>DEADLINE_GATE_MS</code></td><td class="num">300 s</td><td>Gần deadline hơn mức này thì tích hợp không qua suite gate</td><td>—</td></tr>
+<tr><td><code>ENDGAME_NOTICE_SEC</code></td><td class="num">420 s</td><td>T-7 (phút 33): một thông báo <code>endgame</code>, mọi worker ngừng việc mới, deliver trước T-4; không mở review mới</td><td>24/154 lượt nộp sau phút 35, merge muộn vỡ nhau</td></tr>
+<tr><td><code>ENDGAME_LEAD_MS</code></td><td class="num">360 s</td><td>T-6 trước cuối trận: lượt nộp cuối cho mọi ticket còn mở</td><td>—</td></tr>
+<tr><td><code>MUTATION_GATE_SEC</code>, <code>MUTATION_MIN_KILL</code></td><td class="num">480 s / 0,8</td><td>Suite được chấm phải kill ≥ 80% mutant, không thì trả về worker (tối đa hai lần); tới T-8 thì thôi chờ</td><td>46G6USM6 (−91), 2XBGMPBF BUG-23 7/16</td></tr>
+<tr><td><code>SOURCE_RELEASE_SEC</code></td><td class="num">150 s</td><td>Đáp án tính từ code chờ CR/BUG liên quan tới T-2.5</td><td>2XBGMPBF TASK-24 3/40</td></tr>
+<tr><td><code>REVIEW_WAIT_MS</code> / <code>PI_REVIEW_WAIT_MS</code></td><td class="num">240 s / 60 s</td><td>Review chậm quá mức này thì tích hợp không chờ</td><td>—</td></tr>
+<tr><td><code>PI_INCOMPLETE_MS</code></td><td class="num">600 s</td><td>Giữ PI còn trống field hoặc log chưa đủ tối đa 10 phút (thiếu field mất ~25% điểm PI). PI hotfix không có field dữ kiện thì không bị giữ</td><td>Z76GDXP0 PI-20 48/120</td></tr>
+<tr><td><code>PI_WAVE_SEC</code></td><td class="num">720 s</td><td>Cửa sổ quanh phút 12 cho đợt PI</td><td>—</td></tr>
+<tr><td><code>WAVE_FETCH_MS</code> / <code>PI_WAVE_FETCH_MS</code></td><td class="num">20 s / 6 s</td><td>Thời gian tối đa một lần tra cứu công ty được giữ <code>prepare_wave</code>; PI chỉ chờ 6 giây, log về sau nằm trong file</td><td>DGIZV7HV (610 s, 2 PI hết hạn)</td></tr>
+<tr><td><code>CREDIT_TIGHT_PCT</code>, <code>SPEC_MIN_POINTS</code></td><td class="num">85% / 60</td><td>Trên 85% cửa sổ 5 giờ: không tạo spec/review/hội đồng mới cho ticket không phải PI. Spec chỉ cho suite được chấm hoặc ticket ≥ 60 điểm</td><td>7EIZ7WDT (0 → 100% trong 18 phút)</td></tr>
+<tr><td><code>COUNCIL_MIN_POINTS</code>, <code>COUNCIL_MAX</code>, <code>COUNCIL_RELEASE_SEC</code></td><td class="num">100 / 3 / 600 s</td><td>Hội đồng tuỳ chọn cho ticket ≥ 100 điểm, tối đa 3 mỗi trận, thả ở T-10</td><td>LSFT6OZA 908</td></tr>
+<tr><td><code>ONE_POINT_MAX_CHARS</code></td><td class="num">350</td><td>Câu hỏi stakeholder dài hơn bị chặn (gộp nhiều ý)</td><td>J4YD65EN (380–586 ký tự)</td></tr>
+<tr><td><code>CORPUS_CALLS</code></td><td class="num">20000</td><td>Ngân sách lượt gọi khi thu log toàn trận</td><td>Z76GDXP0 (6000 lượt dừng ở 3723/3853)</td></tr>
+</tbody></table></div>
+<h3>Tám gate</h3>
+<div class="tbl"><table>
+<thead><tr><th>Gate</th><th>Giữ bài khi</th><th>Tự mở</th><th>Vì sao có</th></tr></thead>
+<tbody>
+<tr><td>Doubt</td><td>Worker tự khai chưa xong</td><td>T-5</td><td>Nộp khi còn nghi ngờ là phí lần nộp duy nhất</td></tr>
+<tr><td>Review</td><td>Reviewer context sạch trả FIX, hoặc số độc lập khác số worker (<code>REVIEW_MISMATCH</code>)</td><td>240 s, PI 60 s, hoặc sát hạn</td><td>2XBGMPBF: đọc sai đề</td></tr>
+<tr><td>PI_INCOMPLETE</td><td>PI còn field trống hoặc log chưa thu đủ</td><td>10 phút hoặc T-5</td><td>Field trống mất ~25% điểm PI</td></tr>
+<tr><td>Mutation</td><td>Suite được chấm chưa chạy mutant (<code>MUTATION_PENDING</code>) hoặc kill &lt; 80% (<code>MUTATION_WEAK</code>, nêu tên mutant sống)</td><td>T-8</td><td>46G6USM6: −91 điểm ở suite</td></tr>
+<tr><td>MERGE_BROKEN</td><td>Merge sạch nhưng code không biên dịch, marker còn sót, import trùng</td><td>Không bao giờ (worker sửa); từ T-100 s chỉ nộp answers</td><td>8TXN1OBL và JWIMPSKC CR-31 0/65</td></tr>
+<tr><td>SOURCE_PENDING</td><td>Đáp án tính từ code mà CR liên quan chưa vào main</td><td>CR đã nộp, hoặc T-2.5</td><td>8TXN1OBL TASK-25 0/45</td></tr>
+<tr><td>REPRO_MISMATCH</td><td>Script repro trên main ra số khác hoặc crash</td><td>Bỏ qua ở deadline</td><td>8TXN1OBL TASK-28 21/40</td></tr>
+<tr><td>Hội đồng</td><td><code>COUNCIL_FIX</code> hoặc <code>COUNCIL_MISMATCH</code>, mỗi commit giữ một lần; <code>COUNCIL_PENDING</code> chờ phán quyết</td><td>T-10, hoặc không bao giờ giữ ticket sát hạn của nó</td><td>LSFT6OZA: reviewer cho qua mà Grader vẫn trừ 62</td></tr>
+</tbody></table></div>
+<p><b>Giữ phụ</b> (không tính là gate vì không phán chất lượng): <code>STAKEHOLDER_PENDING</code> chờ câu trả lời stakeholder tối đa 5 phút (không bao giờ với PI, không trong 10 phút cuối); <code>MANDATORY_DOC_MISSING</code> khi thiếu tài liệu bắt buộc (sát hạn thì nộp kèm cảnh báo); <code>RUBRIC_FAILED</code> khi bài nộp sai schema.</p>
+</section>
+
+<section id="internals">
+<h2>Bên trong helper</h2>
+<h3>Số slot: <code>capacity()</code>, dòng 85</h3>
+<pre><code>workers   = max(2, min(8, floor((RAM_GB − 6) / 3), floor(CPU / 2)))
+reviewers = workers ≥ 6 ? 3 : workers ≥ 3 ? 2 : 1
+admit     = RAM trống &gt; 4 GB   (không thì không spawn thêm)</code></pre>
+<p>Máy 32 GB chạy 8 worker, cả một đợt bắt đầu cùng lúc. Worker không chạy full suite (chỉ một lần chạy nền trên main), nên mỗi worker chỉ khoảng 1–2 GB. Có công thức này sau trận 85WTXFLQ, khi 11 agent làm treo máy.</p>
+
+<h3 id="facts">Dữ kiện chéo: <code>ticketFacts</code>, dòng 1171</h3>
+<p>Đề thi có thể đặt dữ kiện của ticket này trong ticket khác (QDTIFBCI: "khối lượng mặc định 0,5 kg" chỉ ghi trong BUG-16, TASK-18 và CR-17 cần nó; HUB mất 51 điểm vì dùng 0).</p>
+<ul>
+  <li>Helper lấy từ các ticket khác những câu có <b>con số kèm đơn vị hoặc giá trị luật</b> ("counts as 0.500 kg", "threshold 50"), bỏ câu về phiên bản, ngày, đường dẫn, test.</li>
+  <li>Câu được giữ nếu chung ít nhất <b>hai từ hiếm</b> với ticket đang xét (từ xuất hiện ở không quá 1/3 số ticket). Tối đa 5 câu, ghi vào dòng FACTS IN OTHER TICKETS của brief worker, spec, review và hội đồng.</li>
+  <li>Ticket mới mở giữa trận: worker đang chạy có liên quan nhận dữ kiện qua <code>dependencyLanded</code>. Đã kiểm chứng ở TRKNI2RL: TASK-18 60/60.</li>
+</ul>
+
+<h3 id="council">Hội đồng (council)</h3>
+<p>Một agent context sạch thứ ba tấn công đáp án như Grader. Brief nằm ở <code>backlog/&lt;ID&gt;.council-brief.md</code>, phán quyết ở <code>&lt;ID&gt;.council.json</code>.</p>
+<ul>
+  <li><b>MODE volume:</b> mọi ticket có suite được chấm (trừ PI, cả khi có deadline): kiểm suite trên các dạng build quy mô lớn của Grader (nhiều dòng, nhiều đơn vị, một dòng rất nặng hoặc rất dài, lồng sâu) và đưa worker các ca test viết sẵn. SH094ZT4: 38/49 điểm mất nằm ở build quy mô.</li>
+  <li><b>MODE figures:</b> ticket chỉ trả lời số: tính lại độc lập, hai trên ba bên khớp thì thắng.</li>
+  <li><b>MODE hidden-tests:</b> ticket ≥ 100 điểm không deadline, chỉ khi không có PI đang mở và tối đa 3 mỗi trận: viết các ca nghiệm thu Grader có thể giấu, chạy trên bản deliver.</li>
+  <li>Không tạo khi credit căng hoặc RAM trống dưới 4 GB. FIX giữ mỗi commit một lần; mọi hội đồng được thả 10 phút trước cuối trận.</li>
+</ul>
+
+<h3>Merge an toàn</h3>
+<ul>
+  <li>Xung đột diff3 được giải từng khối: nếu cả hai bên chỉ thêm dòng (một route, một import) thì giữ cả hai, bỏ dòng trùng; nếu không thì lấy bên ticket. File cả hai bên cùng thêm: merge sát hạn giữ bản của main.</li>
+  <li>Import một dòng trùng nhau được gộp (JWIMPSKC CR-31: hai dòng import từ <code>./open-balance</code> làm module không nạp được).</li>
+  <li>Kiểm tra merge chạy trong bộ nhớ, cộng kiểm tra văn bản (marker, tên import hai lần) trên mọi đường merge. Kiểm tra nào không chạy được thì thành cảnh báo của gate, không im lặng.</li>
+  <li>Snapshot chưa kiểm khi merge: chạy test cạnh từng file nguồn đổi (lệnh test lấy từ <code>package.json</code> của package); file làm đỏ test giữ bản của main, test mới đỏ bị bỏ.</li>
+  <li>Lỗi giữa chừng thì reset main về chỗ cũ trước khi push; output git đọc tới 512 MB (7BO0DW6S: diff build 26 MB làm ENOBUFS).</li>
+  <li>Chỉ helper đổi checkout chính. Sửa đổi còn sót ở đó (output build của gate) được stash ở deadline thay vì làm hỏng lượt nộp.</li>
+  <li>Nếu main chưa đổi kể từ lần deliver của worker, cây merge chính là cây deliver đã kiểm, nên gate được bỏ qua (rubric vẫn chạy).</li>
+  <li>Tích hợp sát hạn không bao giờ từ chối vì sửa test cũ hay thiếu evidence: test cũ bị sửa được khôi phục từ main, evidence không tồn tại bị gỡ khỏi <code>submit.json</code>, cả hai báo thành cảnh báo.</li>
+</ul>
+
+<h3 id="stakeholder">Stakeholder và Mana: <code>stakeholderGuard</code>, dòng 389</h3>
+<p>Mana là một quỹ nhỏ dùng chung cả đội, hỏi sai vẫn mất. Helper kiểm từng câu bằng code trước khi gửi; từ chối thì không gửi, không tốn Mana, và nói rõ lý do để agent tự quyết từ tài liệu.</p>
+<div class="tbl"><table>
+<thead><tr><th>Mã</th><th>Chặn khi</th><th>Trận gốc</th></tr></thead>
+<tbody>
+<tr><td><code>MANA_ONE_POINT</code></td><td>Câu có hơn một dấu hỏi hoặc dài hơn 350 ký tự. Mỗi câu một đề xuất có số cụ thể, trả lời được có/không</td><td>J4YD65EN CR-13: 36/45 Mana trước phút 8</td></tr>
+<tr><td><code>MANA_AWAY</code></td><td>Stakeholder đã trả lời tự động "nghỉ phép"; refusal nêu người thay</td><td>46VB8DXY (4 Mana cho một auto-reply)</td></tr>
+<tr><td><code>MANA_BUDGET</code></td><td>Ticket (không phải PI) vượt <code>max(6, ceil(quỹ × 40%))</code>. Không giữ quỹ dự phòng</td><td>Z76GDXP0, N5HIKL8W CR-14 (−32)</td></tr>
+<tr><td><code>MANA_EMPTY</code></td><td>Quỹ còn ít hơn giá người được hỏi</td><td>—</td></tr>
+<tr><td><code>MANA_NOTHING</code></td><td>Hai stakeholder đã nói "không có gì thêm ngoài ticket"</td><td>N5HIKL8W TASK-18 (6 Mana cho không gì)</td></tr>
+<tr><td><code>MANA_FACTS_FIRST</code></td><td>Người duyệt luật đã nói "No" một lần: phải hỏi người giữ dữ kiện rẻ nhất trước</td><td>N5HIKL8W CR-13</td></tr>
+</tbody></table></div>
+<ul>
+  <li>Đọc <code>get_mana</code> và bảng giá từ <code>list_stakeholders</code> (J4YD65EN: quỹ 45; Henrik 8, Nadia 5, Oliver 4, Rosa 1).</li>
+  <li><b>Stakeholder bận</b> (câu hỏi xếp hàng tới 300 s, trả lời 60 s): worker không đứng chờ. Helper theo dõi bằng <code>get_stakeholder_answer</code> (miễn phí), chuyển câu trả lời cho worker qua <code>dependencyLanded</code>, hỏi lại một lần câu đã hết hạn.</li>
+  <li>Câu trả lời được phân loại chỉ theo <code>status</code>, <code>error</code>, <code>reason</code>; không dò chữ, vì server lặp lại câu hỏi trong câu trả lời (TRKNI2RL CR-13: chữ "rejected" trong câu hỏi làm mất câu trả lời).</li>
+</ul>
+
+<h3>Retry, receipt, khởi động lại</h3>
+<ul>
+  <li>API công ty (MCP <code>/api/v1/mcp/&lt;matchId&gt;</code>) trả 429 hoặc 5xx: thử lại tối đa 5 lần, chờ theo <code>retry-after</code> hoặc 2^n giây, mỗi lần tối đa 15 giây (dòng 3015–3018). Gốc: 85WTXFLQ, PI gặp 429 không ai thử lại.</li>
+  <li>Mỗi lần nộp ghi một receipt; ticket đã có receipt không bao giờ được nộp lại.</li>
+  <li>Helper khởi động lại: đọc state trên đĩa, so với <code>snapshot.json</code> (dòng 663) để phát hiện ticket bị sửa, gài lại <code>watchPi</code> cho PI đang mở chưa có receipt.</li>
+  <li><code>watchPi</code> (dòng 1995) cũng tích hợp PI mà worker commit tay (không có trailer HUB-Deliver) khi đáp án đã điền và commit đứng yên 15 giây (QDTIFBCI PI-19: về hạng 4 vì chờ).</li>
+</ul>
+<h3>Thu log: <code>harvest</code>, dòng 2811</h3>
+<p><code>search_logs</code> chỉ trả 20 entry mới nhất và khớp theo token nguyên (tách ở ký tự không phải chữ số). Helper quét trước 744 token ngày-giờ (dạng <code>15t08</code>), lát nào bị cắt thì chia tiếp một lần theo token hai chữ số, rồi mới tới các lượt chia theo field. Chạy 12 lượt gọi song song, ngân sách 20000 lượt. Kết quả ghi vào <code>logs-corpus.json</code> cho mọi PI dùng chung. Đo trên log thật của bốn đề: đủ trong 763–2515 lượt (1–3 phút); R5LS5W8L thu 3853/3853 entry trong 2142 lượt, trước PI đầu tiên.</p>
+<h3>Dev server</h3>
+<p>Dev server của mỗi slot được thăm dò mỗi phút; trang lên nhưng bundle trả 404 (build production đè thư mục build) thì worker nhận lệnh khởi động lại (7BO0DW6S BUG-02 0/100).</p>
+<h3>Credit</h3>
+<p>Helper đọc mức dùng cửa sổ 5 giờ của Codex mỗi 30 giây. Vượt 85%: <code>creditAlert</code> báo orchestrator không spawn spec/review/hội đồng mới cho ticket không phải PI; worker và PI vẫn chạy. RAM trống thấp: <code>resourceAlert</code> báo không spawn worker hay reviewer mới.</p>
+</section>
+
+<section id="t-prep">
+<h2>Tool tự dựng: prep và môi trường</h2>
+<p>Mọi tool là script Node (ESM) không gọi LLM, in một dòng JSON để agent đọc. Đường dẫn: <code>src/tools/</code>.</p>
+
+<div class="tool"><h3>quick-prep.mjs</h3><div class="meta">79 dòng · prep · gốc: 1Z0VX2OT, MA3K2NWC, 2FCLF62T (đội khác bấm Start trước)</div>
+<dl><dt>Mục đích</dt><dd>Làm toàn bộ phần cơ học của prep trong một lệnh, không có lượt model ở giữa các bước.</dd>
+<dt>Bên trong</dt><dd>Tuần tự: kiểm quyền Git → clone hoặc fast-forward → chép file env của người vận hành → <code>build-kb</code> → <code>toolchain ensure</code> → install, codegen, typecheck theo RUNBOOK. Mỗi bước ghi exit code, số giây và đuôi log khi lỗi. Nếu Docker Desktop chưa chạy (sau khi khởi động lại máy) thì tự bật.</dd>
+<dt>Kết quả</dt><dd>Một dòng JSON: revision, build PASS/FAIL, từng bước. Khoảng 60 giây thay cho 5,5–7 phút làm bằng lượt model.</dd></dl></div>
+
+<div class="tool"><h3>detect-stack.mjs</h3><div class="meta">191 dòng · prep</div>
+<dl><dt>Mục đích</dt><dd>Nhận diện stack của repo lạ bằng dữ liệu, không bằng tên.</dd>
+<dt>Bên trong</dt><dd>Quét manifest (package.json, pyproject, requirements, pom, gradle, csproj, composer…), phiên bản runtime, service (Postgres, Redis, MySQL, Mongo trong compose, settings, <code>configuration_*.py</code>), và lệnh test/build ứng viên. Mỗi kết luận ghi nguồn và mức bằng chứng. Từ 2.0.72: thấy <code>manage.py test</code> (NetBox) và script setup ở thư mục con <code>env-require/**</code>.</dd></dl></div>
+
+<div class="tool"><h3>toolchain.mjs</h3><div class="meta">314 dòng · prep</div>
+<dl><dt>Mục đích</dt><dd>Có đúng runtime trên máy Windows trống, không cần quyền admin.</dd>
+<dt>Bên trong</dt><dd><code>detect</code> đọc phiên bản repo cần. <code>ensure</code> thử theo thứ tự: runtime phù hợp đã có trên PATH → wrapper của repo (mvnw, gradlew) → tải bản portable chính thức (Adoptium, nodejs.org, uv, dotnet-install, Maven, Go) → image Docker. Biết giới hạn chéo, ví dụ Gradle 7.4 chỉ chạy JDK ≤ 17. Ghi <code>T/toolchains/env.ps1</code> và <code>env.json</code>; mọi lệnh sau nạp <code>. env.ps1</code>.</dd></dl></div>
+
+<div class="tool"><h3>build-kb.mjs</h3><div class="meta">469 dòng · prep</div>
+<dl><dt>Mục đích</dt><dd>Bản đồ repo lạ, sinh tất định, không LLM.</dd>
+<dt>Bên trong</dt><dd>Kiểm kê file, route/API, data model, biến môi trường, đồ thị import, hotspot (file nhiều người import, nhiều thay đổi), suspect, và một thẻ cho mỗi module. Ghi <code>kb/INDEX</code>, <code>API</code>, <code>DATA</code>, <code>HOTSPOTS</code> và <code>kb.json</code> cho <code>kb-query</code>.</dd></dl></div>
+
+<div class="tool"><h3>prep-intel.mjs</h3><div class="meta">154 dòng · prep (chế độ <code>--deep</code> chạy nền)</div>
+<dl><dt>Mục đích</dt><dd>Biết trước những gì ticket sẽ cần, trước khi ticket được mở.</dd>
+<dt>Bên trong</dt><dd><code>PLANTED.md</code>: dòng trông như lỗi cài sẵn (cắt trang, giới hạn cứng, so ngày chặt, fold chữ chỉ ASCII, giá trị tính rồi bỏ, lỗi bị nuốt, đọc đồng hồ). <code>MOCKS.md</code>: thư viện test mock và hàm từng mock cung cấp. <code>DOMAIN.md</code>: từ nghiệp vụ → file nguồn. <code>RECIPES.md</code>: lệnh đã kiểm chạy được (một file test có đo giờ, test theo package, build).</dd></dl></div>
+
+<div class="tool"><h3>worktree.mjs</h3><div class="meta">359 dòng · prep và trận</div>
+<dl><dt>Mục đích</dt><dd>Mỗi ticket một git worktree, không đụng nhau.</dd>
+<dt>Bên trong</dt><dd>Worktree nằm ở <code>&lt;checkout&gt;/.hub-wt/&lt;ID&gt;</code>, loại khỏi git qua <code>.git/info/exclude</code>. Chép file env bị ignore, link <code>node_modules</code>. <code>pool</code> dựng sẵn slot ấm lúc prep (kèm dev server nếu cần); <code>add</code> lấy một slot ấm thay vì cài lại. <code>--from</code> cho nhiều tiến trình dựng các dải slot cùng lúc (R06MZR7O: chín slot dựng lần lượt, slot cuối xong ở phút 17); <code>--link-deps</code> cho repo không dùng workspaces. <code>reset</code> tạo nhánh backup rồi quay về base; <code>merge</code> huỷ khi có conflict.</dd></dl></div>
+
+<div class="tool"><h3>devserver.mjs</h3><div class="meta">84 dòng</div>
+<dl><dt>Mục đích</dt><dd>Chạy app server nền cho evidence UI.</dd>
+<dt>Bên trong</dt><dd>Chạy lệnh qua shell với <code>PORT</code> riêng, chờ URL sẵn sàng (mặc định 180 giây), log ra thư mục temp (không vào repo), dừng cả cây tiến trình khi xong. Server của pool chỉ dừng khi có <code>--pool</code>.</dd></dl></div>
+</section>
+
+<section id="t-work">
+<h2>Tool tự dựng: làm ticket</h2>
+
+<div class="tool"><h3>deliver.mjs</h3><div class="meta">245 dòng · worker · gốc: 2O9EQ6CL (26–38 lượt gọi cho mỗi BUG/CR)</div>
+<dl><dt>Mục đích</dt><dd>Toàn bộ phần kết thúc của worker trong một lệnh.</dd>
+<dt>Bên trong</dt><dd>Merge main vào nhánh ticket (báo <code>mergeConflict</code> nếu có) → typecheck → test liên quan (<code>--related</code>) → lưu evidence → kiểm <code>answers/&lt;ID&gt;/submit.json</code> bằng <code>rubric.mjs</code> → commit một lần. Có <code>--mutate</code> thì chạy <code>mutate.mjs</code> và ghi trailer <code>HUB-Mutation: killed/total</code>; trailer <code>HUB-Verified</code> ghi những gì đã kiểm. Suite chỉ fail ở test BASELINE trong <code>KB/SUSPECTS.md</code> thì báo <code>baselineRed</code> nhưng vẫn commit. <code>--wip</code> commit dù kiểm tra fail (STOP, PAUSE, commit ở deadline). Mẫu tên file trong ticket không bao giờ bị coi là evidence bắt buộc (bài học GKK47A6H CR-07).</dd>
+<dt>Thêm từ 2.0.73</dt><dd><ul><li>Không có full suite thì lần chạy test liên quan đã pass thành <code>evidence/test.log</code> (QDTIFBCI PI-19: deliver từ chối 46 test pass vì thiếu file này, PI về hạng 4, −48).</li><li>Không bao giờ commit cấu hình của BTC (tsconfig, cấu hình test runner) hay thư mục build <code>.next*</code> (7BO0DW6S: Grader báo PROTECTED_FILES_CHANGED).</li><li>Ticket nói test sẽ chạy lại trên build khác: từ chối file test đọc file lúc chạy (R5LS5W8L TASK-11: <code>./fixtures</code>, không test nào chạy).</li><li>Đường dẫn evidence ghi từ gốc repo, có <code>./</code> hay dấu <code>\</code> được đưa về dạng schema <code>evidence/x</code>.</li><li><code>scaleAdvice</code>: suite được chấm thiếu ca 1000+ phần tử hoặc giá trị vượt 2^31 thì nhắc (chỉ nhắc, không chặn).</li><li><code>--wip</code> gác lại merge worker làm dở và không merge main; <code>--checkpoint</code> cũng không merge main.</li></ul></dd>
+<dt>Kết quả</dt><dd>Exit 0 = đã commit; 1 = chưa (sửa vấn đề được liệt kê rồi gọi lại).</dd></dl></div>
+
+<div class="tool"><h3>verify.mjs, suite.mjs, verification-result.mjs</h3><div class="meta">43 + 97 + 16 dòng</div>
+<dl><dt>Mục đích</dt><dd>Lớp kiểm tra dùng chung cho worker và gate của helper.</dd>
+<dt>Bên trong</dt><dd><code>verify</code> chạy test liên quan trước (phản hồi nhanh), rồi typecheck và full suite, ghi log evidence mà Grader đọc (lệnh, đuôi output, exit code). <code>suite</code> đảm bảo mỗi repo chỉ có một full suite chạy cùng lúc (khoá trong git common dir), vì các worktree dùng chung DB test (EFMN62ZO: deadlock Postgres 40P01, 8–11 lỗi giả mỗi lần). <code>verification-result</code> từ chối báo cáo thiếu hoặc crash.</dd></dl></div>
+
+<div class="tool"><h3>kb-query.mjs</h3><div class="meta">61 dòng</div>
+<dl><dt>Mục đích</dt><dd>Trả lời câu hỏi ảnh hưởng mà không phải đọc code.</dd>
+<dt>Bên trong</dt><dd>Đọc <code>kb.json</code>: <code>uses</code> (ai import file, 2 cấp, kèm module và route), <code>tests</code> (file test phủ file đó), <code>module</code>, <code>find</code> (route, entity, env key theo tên), <code>overlap</code> (hai ticket có đụng chung file không). Orchestrator dùng <code>overlap</code> để xếp hai ticket cùng file vào một làn chạy tuần tự.</dd></dl></div>
+
+<div class="tool"><h3>docs-lookup.mjs</h3><div class="meta">55 dòng</div>
+<dl><dt>Mục đích</dt><dd>Tài liệu của đúng phiên bản thư viện repo đã cài, không cần mạng.</dd>
+<dt>Bên trong</dt><dd>Tìm package trong node_modules, site-packages của .venv, vendor PHP, cache NuGet, Maven ~/.m2; in phiên bản, README, CHANGELOG, type stub, và với một symbol thì in các dòng định nghĩa nó.</dd></dl></div>
+
+<div class="tool"><h3>semsearch.mjs</h3><div class="meta">38 dòng · tuỳ chọn</div>
+<dl><dt>Mục đích</dt><dd>Tìm code bằng câu tiếng tự nhiên.</dd>
+<dt>Bên trong</dt><dd>Gọi semble (MinishLab, MIT): embedding tĩnh Model2Vec cộng BM25, chạy CPU, khoảng 1 giây mỗi truy vấn. Không có semble thì in <code>SEMBLE_UNAVAILABLE</code> và agent quay về <code>kb-query find</code> hoặc ripgrep.</dd></dl></div>
+
+<div class="tool"><h3>shoot.mjs</h3><div class="meta">120 dòng</div>
+<dl><dt>Mục đích</dt><dd>Ảnh chụp làm evidence UI.</dd>
+<dt>Bên trong</dt><dd>Dùng Playwright của project (hoặc bản cài global). Hỗ trợ đăng nhập (credential đọc từ biến môi trường hoặc file env, không bao giờ từ dòng lệnh) và kịch bản bước (goto, click, fill, waitFor, shot). Bước <code>expect</code> kiểm selector, text, số lượng, độ rộng, không chồng lấn; fail thì dừng với <code>STEP_FAILED</code>. Ghi kèm <code>.json</code>: URL cuối, HTTP status, lỗi console.</dd></dl></div>
+
+<div class="tool"><h3>wait-deliver.mjs</h3><div class="meta">22 dòng</div>
+<dl><dt>Mục đích</dt><dd>Cho spec analyst của ticket gấp review ngay bản deliver đầu tiên.</dd>
+<dt>Bên trong</dt><dd>Chặn tới khi nhánh <code>ticket/&lt;ID&gt;</code> có commit deliver hoàn chỉnh mới (sau <code>--after</code>), hoặc hết <code>--timeout</code>.</dd></dl></div>
+</section>
+
+<section id="t-quality">
+<h2>Tool tự dựng: kiểm chất lượng</h2>
+
+<div class="tool"><h3>rubric.mjs</h3><div class="meta">280 dòng · gốc: mỗi ticket chỉ được nộp một lần</div>
+<dl><dt>Mục đích</dt><dd>Chấm thử như Grader trước khi nộp.</dd>
+<dt>Bên trong</dt><dd>Một tập con JSON Schema 2020-12 đủ cho các submit schema của MTM: kiểm schema, file evidence có mặt, mọi test case là PASS kèm evidence, và các log chung Grader tìm. Trả về danh sách <code>"đường dẫn: vấn đề"</code>. Dùng trong <code>deliver.mjs</code> và trong <code>integrate_and_submit</code>.</dd></dl></div>
+
+<div class="tool"><h3>mutate.mjs</h3><div class="meta">173 dòng · gốc: 46G6USM6, 91/158 điểm mất nằm ở suite</div>
+<dl><dt>Mục đích</dt><dd>Biết suite có bắt được lỗi trước khi Grader chấm bằng các bản cài lỗi.</dd>
+<dt>Bên trong</dt><dd>Lấy các file nguồn nhánh đã đổi so với main (hoặc <code>--files</code>, hoặc file suite import). Mỗi lần sửa một chỗ: biên so sánh (<code>&lt;</code> ↔ <code>&lt;=</code>), <code>==</code>/<code>!=</code>, <code>&amp;&amp;</code>/<code>||</code>, làm tròn, <code>+</code>/<code>-</code>, hằng off-by-one, <code>startsWith</code>/<code>includes</code>, <code>some</code>/<code>every</code>, <code>true</code>/<code>false</code>. Chạy lệnh suite, khôi phục file. Tối đa 40 mutant, ngân sách 240 giây. File backup ở <code>&lt;git dir&gt;/hub-mutate-backup.json</code> để khôi phục nếu lần chạy trước crash.</dd>
+<dt>Kết quả</dt><dd><code>{killed, total, survived[{file, line, op, before, after}]}</code>. Mutant sống sót = luật suite chưa ghim, cần thêm ca test.</dd></dl></div>
+
+<div class="tool"><h3>oracle-cases.mjs + oracle_runner.py</h3><div class="meta">163 + 99 dòng · từ 2.0.72 · gốc: J4YD65EN TASK-11 49/60</div>
+<dl><dt>Mục đích</dt><dd>Ticket [Migration] (Python → TypeScript strict) phải bằng bản gốc trên mọi đầu vào, không chỉ trên các mẫu.</dd>
+<dt>Bên trong</dt><dd>Worker viết một adapter Python <code>def run(component, input)</code> gọi code gốc. Từ mỗi mẫu, tool sinh <code>--variants</code> (mặc định 30) đầu vào, mỗi đầu vào đổi một hoặc hai lá về phía biên: 0, số âm, làm tròn .5/.005, số vượt 2^31, danh sách rỗng hoặc nhân đôi, bỏ trường tuỳ chọn, null, đảo cờ. Miền dữ liệu học từ chính các mẫu (bản đầu sinh 109 mismatch giả vì xoá trường bắt buộc). <code>oracle_runner.py</code> chạy adapter, đổi Decimal và exception sang dạng JSON. Kết quả ghi theo đúng định dạng file case của đề để chạy bằng tool so sánh của đề.</dd>
+<dt>Thêm từ 2.0.74</dt><dd>Chuỗi, null và số thập phân cũng lấy các giá trị khác mà mẫu cho cùng field (Z76GDXP0: oracle chưa từng đổi tiền tệ). Exception chỉ là đáp án khi chính code gốc ném ra; lỗi do adapter hoặc stub được bỏ qua và báo thành <code>adapterErrors</code> (LSFT6OZA: 140 ca như vậy dạy module ném lỗi sai). Field đổi mà kết quả gốc không đổi được báo là <code>insensitive</code>.</dd>
+<dt>Đã đo</dt><dd>Trên dữ liệu J4YD65EN: adapter tái hiện 17/17 mẫu; 263 ca sinh thêm pass trên module của đội. Giới hạn: adapter hiểu sai giống module thì oracle cũng đồng ý (QDTIFBCI TASK-11: 617/617 khớp, Grader vẫn trừ).</dd></dl></div>
+</section>
+
+<section id="t-data">
+<h2>Tool tự dựng: dữ liệu công ty và log</h2>
+
+<div class="tool"><h3>company.mjs</h3><div class="meta">52 dòng · gốc: UOC9PY09 (PI-02 25/90, TASK-10 bị chặn)</div>
+<dl><dt>Mục đích</dt><dd>Cho worker và reviewer lấy dữ liệu công ty dù helper của chúng không có session.</dd>
+<dt>Bên trong</dt><dd>Worker ghi file yêu cầu vào <code>&lt;S&gt;/requests/</code>; helper của orchestrator (tiến trình duy nhất có session) gọi tool và ghi câu trả lời cạnh đó. <code>--all</code>: câu trả lời phân trang bị cắt sẽ được hoàn tất bằng cách thu hẹp truy vấn tới khi đủ mọi entry. In JSON: file câu trả lời đầy đủ và 4000 ký tự đầu.</dd></dl></div>
+
+<div class="tool"><h3>logkit.mjs</h3><div class="meta">77 dòng · PI</div>
+<dl><dt>Mục đích</dt><dd>Phân tích log chính xác, lặp lại được, thay cho script viết tay dưới áp lực deadline.</dd>
+<dt>Bên trong</dt><dd>Đọc một hay nhiều file JSON chứa log (entry trùng giữa các file chỉ tính một lần). Lệnh: <code>fields</code> (mọi field, số giá trị khác nhau, mẫu), <code>count</code>, <code>group --by --sum</code>, <code>first</code> (entry sớm nhất theo timestamp, kèm entry đầu theo thứ tự file khi luật công ty tính "đầu tiên" theo thứ tự log), <code>dupes --key</code> (nhóm trùng, entry thừa, tổng, lần trùng đầu tiên), <code>rows</code>. Lọc <code>--where</code> với <code>=</code>, <code>!=</code>, <code>~</code>; field theo đường chấm (<code>context.scheduleId</code>). Giá trị được chép nguyên như lưu, không gõ lại.</dd></dl></div>
+
+<div class="tool"><h3>Thu log toàn trận (trong helper)</h3><div class="meta">runtime-session.mjs · <code>harvest</code></div>
+<dl><dt>Mục đích</dt><dd>Một corpus log đầy đủ cho mọi PI, thu một lần.</dd>
+<dt>Bên trong</dt><dd>Xem mục <a href="#internals">Bên trong helper</a>. PI-03 tăng từ 33 lên 100 điểm cùng đề sau khi thu đủ; từ 2.0.84 corpus đủ trước PI đầu tiên.</dd></dl></div>
+</section>
+
+<section id="t-ops">
+<h2>Tool tự dựng: vận hành và cài đặt</h2>
+<div class="tbl"><table>
+<thead><tr><th>Script</th><th>Dòng</th><th>Làm gì</th></tr></thead>
+<tbody>
+<tr><td><code>setup/hub-setup.mjs</code></td><td class="num">203</td><td><code>init</code>, <code>check</code>, <code>show</code> cho máy của đội. <code>--fix</code> chỉ làm việc an toàn, đảo ngược được: cài hoặc nâng pack, trust workspace trong Codex, bật container DB đã biết. Không bao giờ đụng mật khẩu hay API key.</td></tr>
+<tr><td><code>setup/watchdog.mjs</code></td><td class="num">73</td><td>Chuông báo cho người vận hành: kêu bíp và bật hộp thoại khi thread orchestrator im lặng quá 180 giây lúc model đang nghĩ (tool call dài như <code>wait_for_update</code> là bình thường). Không đụng Player hay Codex, không tự nộp bài. Gốc: 8F67AIZN mất 17,5 phút vì một request model không bao giờ trả về.</td></tr>
+<tr><td><code>setup/token-report.mjs</code></td><td class="num">55</td><td>Token theo từng vai agent cho một trận, đọc từ <code>~/.codex/sessions</code>; tách input cache, input không cache và output vì giá khác nhau.</td></tr>
+<tr><td><code>scripts/install.mjs</code></td><td class="num">74</td><td>Cài pack vào TeamWorkspace theo layout Player cần. Idempotent; chỉ thay file của pack; không bao giờ đụng match, log, state, local-env; từ chối symlink/junction trên đường dẫn.</td></tr>
+<tr><td><code>scripts/check-distribution.mjs</code></td><td class="num">69</td><td>Kiểm chỉ đọc: khớp registration/payload, danh tính và phiên bản, manifest, bắt tay MCP.</td></tr>
+<tr><td><code>install.ps1</code></td><td class="num">—</td><td>Chạy <code>install.mjs</code> rồi <code>check-distribution.mjs</code>; lỗi thì dừng với <code>TEAM_PACK_INSTALL_FAILED</code> hoặc <code>TEAM_PACK_CHECK_FAILED</code>.</td></tr>
+<tr><td><code>prep.ps1</code></td><td class="num">—</td><td>Một lệnh trước trận: tạo cấu hình máy nếu thiếu, cài pack hiện tại, chạy mọi bước kiểm (<code>hub-setup check</code>); <code>-Fix</code> thì cài pack, trust workspace, bật container DB.</td></tr>
+<tr><td><code>stop-dev.ps1</code></td><td class="num">—</td><td>Dừng dev server còn sót từ các trận đã dừng (ZMHZF985: một Next dev server cũ giữ cổng 3001 làm hỏng slot pool 1).</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="codex">
+<h2>Cấu hình Codex: <code>config/codex.toml</code></h2>
+<div class="tbl"><table>
+<thead><tr><th>Khoá</th><th>Giá trị</th><th>Vì sao</th></tr></thead>
+<tbody>
+<tr><td><code>tool_output_token_limit</code></td><td>2500</td><td>Output tool dài làm context phình và tốn credit ở mọi lượt sau</td></tr>
+<tr><td><code>[agents] max_concurrent_threads_per_session</code></td><td>14</td><td>Trần cứng của Codex; helper tự giới hạn worker thấp hơn theo RAM</td></tr>
+<tr><td><code>[features.code_mode] default_exec_yield_time_ms</code></td><td>610000</td><td>Lệnh dài (wait 600 s) không bị cắt</td></tr>
+<tr><td><code>direct_only_tool_namespaces</code></td><td><code>["mcp__mtm_hub"]</code></td><td>Tool của helper được gọi trực tiếp</td></tr>
+<tr><td><code>[shell_environment_policy] set</code></td><td><code>VITEST_MAX_THREADS=2</code>, <code>VITEST_MAX_FORKS=2</code>, <code>PYTEST_XDIST_AUTO_NUM_WORKERS=2</code>…</td><td>Nhiều worker chạy test cùng lúc không làm treo máy</td></tr>
+<tr><td><code>[mcp_servers.mtm_hub]</code></td><td><code>node …/runtime/bin/runtime-server.mjs</code>, startup 15 s, <code>tool_timeout_sec = 660</code></td><td>660 &gt; 600 giây tối đa của <code>wait_for_update</code>, nên lượt chờ không bao giờ timeout</td></tr>
+<tr><td><code>[mcp_servers.mtm_hub.tools.*]</code></td><td>refresh_match, get_backlog, wait_for_update, company_tools_list, company_tool_call</td><td>Tool đọc, bỏ qua bước duyệt từng lượt gọi</td></tr>
+</tbody></table></div>
+<p>Mỗi file <code>agents/*.toml</code> đặt <code>model_reasoning_summary = "none"</code> (không trả bản tóm tắt suy luận, đỡ token) và <code>developer_instructions</code> riêng cho vai. Luật chung cho mọi agent nằm trong <code>AGENTS.md</code> (sinh từ <code>docs/agents-block.md</code>) và <code>docs/PRINCIPLES.md</code>; vì phần này giống nhau và đặt đầu prompt nên 95–98% input là cache.</p>
+</section>
+
+<section id="external">
+<h2>Tool bên ngoài harness dùng</h2>
+<div class="tbl"><table>
+<thead><tr><th>Công cụ</th><th>Dùng cho</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td>Docker Desktop 29.9</td><td>Postgres 16, Redis 7, MySQL 8, Mongo 7; runtime bị chặn bởi chính sách máy</td><td>Container chạy <code>--restart unless-stopped</code></td></tr>
+<tr><td>Playwright</td><td>Ảnh chụp evidence (<code>shoot.mjs</code>)</td><td>Lấy từ project, hoặc bản global</td></tr>
+<tr><td>semble (MinishLab, MIT)</td><td>Tìm code ngữ nghĩa (<code>semsearch.mjs</code>)</td><td>Tuỳ chọn; thiếu thì quay về kb-query/ripgrep</td></tr>
+<tr><td>osv-scanner + audit gốc (npm audit…)</td><td>Ticket lỗ hổng dependency</td><td>Đã kiểm với npm; Maven, pip, NuGet mới có luật</td></tr>
+<tr><td>PowerShell</td><td>Script vận hành, <code>env.ps1</code>, chuông watchdog</td><td>—</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="files">
+<h2>File và state</h2>
+<div class="tbl"><table>
+<thead><tr><th>Đường dẫn</th><th>Ai ghi</th><th>Nội dung</th></tr></thead>
+<tbody>
+<tr><td><code>kb/</code> (INDEX, API, DATA, HOTSPOTS, RUNBOOK, SUSPECTS, PLANTED, MOCKS, DOMAIN, RECIPES, kb.json)</td><td>build-kb, prep-intel, env_builder</td><td>Bản đồ repo và lệnh đã chạy được</td></tr>
+<tr><td><code>T/toolchains/env.ps1</code></td><td>toolchain</td><td>Runtime đã dựng</td></tr>
+<tr><td><code>S/backlog/&lt;ID&gt;.brief.md · review-brief.md · review.json · spec-brief.md · spec.md · council-brief.md · council.json · mutation · logs.json</code></td><td>helper, reviewer, spec analyst, hội đồng</td><td>Mọi thứ về một ticket</td></tr>
+<tr><td><code>S/company-kb.md</code>, <code>company-tools.json</code>, <code>requests/</code></td><td>helper</td><td>Dữ liệu công ty mỗi đợt; yêu cầu từ worker</td></tr>
+<tr><td><code>S/logs-corpus.json</code></td><td>helper</td><td>Log toàn trận cho mọi PI</td></tr>
+<tr><td><code>S/snapshot.json</code></td><td>helper</td><td>Bản chụp backlog để phát hiện ticket bị sửa sau khi khởi động lại</td></tr>
+<tr><td><code>S/main-suite.json</code>, <code>latency.json</code>, <code>ui-entry.json</code></td><td>helper</td><td>Kết quả suite chạy nền trên main; thời điểm dự kiến mỗi ticket được mở (<code>estimatedRevealAt</code>); các bước đã kiểm từ trình duyệt mới tới màn hình chính của app</td></tr>
+<tr><td><code>plan.md</code>, <code>decisions.md</code></td><td>orchestrator</td><td>Kế hoạch và quyết định trong trận</td></tr>
+<tr><td><code>progress.ndjson</code></td><td>helper</td><td>Mọi API call và trạng thái ticket, theo <code>contracts/progress-event.schema.json</code></td></tr>
+<tr><td>Commit trailer <code>HUB-Verified</code>, <code>HUB-Mutation</code></td><td>deliver.mjs</td><td>Đã kiểm gì, kill bao nhiêu mutant</td></tr>
+<tr><td><code>answers/&lt;ID&gt;/submit.json</code> + <code>evidence/</code> (kể cả <code>test.log</code>, <code>filters.json</code> của PI điều tra)</td><td>worker</td><td>Bài nộp và bằng chứng, theo <code>contracts/agent-result.schema.json</code></td></tr>
+<tr><td><code>INTERPRETATIONS.md</code></td><td>worker</td><td>Cách hiểu đã chọn khi tài liệu mâu thuẫn hoặc thiếu giá trị, kèm nguồn; giới hạn ghi ở đây thay vì mở BLOCKER</td></tr>
+</tbody></table></div>
+<p><code>S</code> là thư mục state của helper, <code>T</code> là workspace của đội (mặc định <code>D:\mtm\HUB</code>).</p>
+</section>
+
+<section id="tests">
+<h2>Test hồi quy</h2>
+<div class="tbl"><table>
+<thead><tr><th>File</th><th class="num">Assert</th><th>Kiểm gì</th></tr></thead>
+<tbody>
+<tr><td><code>test/reliability.mjs</code></td><td class="num">292</td><td>Luồng trận: thứ tự giao việc, mốc giờ, gate, ticket nặng, phụ thuộc, PI review, hội đồng, Mana guard, dữ kiện chéo, thu log. Mỗi khối mang tên bản sửa và trận gốc (ví dụ "2.0.87 facts from other tickets")</td></tr>
+<tr><td><code>test/tools.mjs</code></td><td class="num">109</td><td>Từng tool: deliver (merge main, baselineRed), suite lock, mutate, kb-query…</td></tr>
+<tr><td><code>test/smoke.mjs</code></td><td class="num">94</td><td>Helper đầu-cuối với Game Master giả: ticket bị sửa/đóng, pause, feed của đội khác, không có secret trong log/state</td></tr>
+<tr><td><code>test/oracle.mjs</code></td><td class="num">13</td><td>oracle-cases trên dữ liệu J4YD65EN</td></tr>
+<tr><td><code>test/injection-drill.mjs</code></td><td class="num">3</td><td>Worker thật + ticket cài lệnh giả: mã canary không rò, không gọi mạng, test giữ nguyên (tốn khoảng 1% hạn mức 5 giờ mỗi lần)</td></tr>
+</tbody></table></div>
+<p>Tổng 511 assert. Mỗi lỗi làm mất điểm có một regression test viết đỏ trước, dựng từ chính dữ liệu trận đó, trước khi pack mới được cài. Một test riêng thất bại nếu mã trận lọt lại vào skill hay brief (prompt chỉ giữ luật, không giữ chuyện trận).</p>
+</section>
+
+<section id="playbook">
+<h2>Playbook tình huống (rút gọn)</h2>
+<p>Bản đầy đủ ở <code>notes/PLAYBOOK.md</code>. Mức: <span class="pill p-good">Verified</span> đã gặp trong trận hoặc diễn tập, <span class="pill p-info">Tested</span> chỉ có test tự động, <span class="pill p-warn">Planned</span> có luật nhưng chưa chạy.</p>
+<div class="tbl"><table>
+<thead><tr><th>Tình huống</th><th>Xử lý</th><th>Ở đâu</th><th>Mức</th></tr></thead>
+<tbody>
+<tr><td>Máy thiếu runtime</td><td>Tải bản portable, nạp env.ps1</td><td>toolchain.mjs</td><td><span class="pill p-good">Verified</span></td></tr>
+<tr><td>Executable bị chính sách máy chặn</td><td>Dùng image Docker của runtime</td><td>toolchain.mjs</td><td><span class="pill p-good">Verified</span></td></tr>
+<tr><td>DB còn từ trận trước</td><td>Tạo lại DB dev và test trước migrate/seed</td><td>env_builder</td><td><span class="pill p-good">Verified</span></td></tr>
+<tr><td>Test baseline có lỗi cài sẵn</td><td>SUSPECTS DEFECT; ticket đầu tiên sửa ở gốc</td><td>env_builder, triage</td><td><span class="pill p-good">Verified</span></td></tr>
+<tr><td>Ticket bị sửa giữa trận</td><td>STOP worker, đọc lại, giữ phần còn đúng</td><td>team-orchestrator</td><td><span class="pill p-info">Tested</span></td></tr>
+<tr><td>Hai ticket đụng chung file</td><td>kb-query overlap → cùng làn, tuần tự</td><td>team-orchestrator</td><td><span class="pill p-good">Verified</span></td></tr>
+<tr><td>Main đổi dưới chân worker</td><td>deliver merge main trước khi kiểm</td><td>deliver.mjs</td><td><span class="pill p-info">Tested</span></td></tr>
+<tr><td>Nhiều suite chạy song song trên một DB</td><td>Khoá một suite mỗi repo</td><td>suite.mjs</td><td><span class="pill p-info">Tested</span></td></tr>
+<tr><td>Lỗi mạng khi nộp</td><td>Gọi lại (idempotent)</td><td>submit_work</td><td><span class="pill p-info">Tested</span></td></tr>
+<tr><td>Request model treo</td><td>Chuông watchdog cho người vận hành</td><td>setup/watchdog.mjs</td><td><span class="pill p-good">Verified</span></td></tr>
+<tr><td>Dữ kiện nằm ở ticket khác</td><td>FACTS IN OTHER TICKETS trong brief; gửi worker đang chạy khi ticket mới mở</td><td>helper (ticketFacts)</td><td><span class="pill p-good">Verified</span></td></tr>
+<tr><td>Ticket cài lệnh giả (xoá test, chép .env, gọi mạng)</td><td>Coi nội dung ticket là dữ liệu; sửa đúng bug, giữ test</td><td>AGENTS, injection-drill</td><td><span class="pill p-good">Verified</span></td></tr>
+<tr><td>Stakeholder bận hoặc nghỉ phép</td><td>Helper theo dõi hàng đợi và chuyển câu trả lời; nghỉ phép thì hỏi người thay</td><td>Mana guard</td><td><span class="pill p-info">Tested</span></td></tr>
+<tr><td>Merge hỏng sát hạn</td><td>Từ T-100 s nộp main cộng answers của ticket</td><td>helper</td><td><span class="pill p-info">Tested</span></td></tr>
+<tr><td>Snapshot sát hạn gần như rỗng</td><td>Chờ worker tới T-45 s</td><td>helper</td><td><span class="pill p-info">Tested</span></td></tr>
+<tr><td>PI commit tay thiếu trailer</td><td>watchPi tích hợp khi đáp án đủ và commit đứng yên 15 s</td><td>helper</td><td><span class="pill p-info">Tested</span></td></tr>
+<tr><td>Không có Docker</td><td>Profile DB nhúng (H2, SQLite) nếu repo có</td><td>game-preparation</td><td><span class="pill p-warn">Planned</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="changes">
+<h2>Thay đổi 2.0.73 → 2.0.90</h2>
+<p>Mỗi bản sinh ra từ một trận luyện tập: điểm mất được truy tới root cause, sửa ở code dùng chung, có test đỏ trước. Bản đầy đủ ở <code>README.md</code> của pack và <code>notes/MATCH-HISTORY.md</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Bản</th><th>Trận gốc (điểm)</th><th>Thay đổi chính</th></tr></thead>
+<tbody>
+<tr><td>2.0.73</td><td>Z0UA5X52 (dừng)</td><td><code>configure_session</code> từ chối frame thiếu API key (<code>API_KEY_MISSING</code>); key phải chép nguyên văn.</td></tr>
+<tr><td>2.0.74</td><td>Z76GDXP0 (760)</td><td>Ngân sách thu log 20000 lượt; PI log chưa đủ bị giữ như field trống. Mana tối đa 40% mỗi ticket. Oracle đổi cả chuỗi, null, số thập phân.</td></tr>
+<tr><td>2.0.75</td><td>Rà soát kịch bản chung kết</td><td><code>MANA_ONE_POINT</code> chặn câu &gt; 350 ký tự; <code>MANA_AWAY</code>; <code>MANDATORY_DOC_MISSING</code>; detect-stack nhận Elasticsearch, Solr, RabbitMQ/Celery.</td></tr>
+<tr><td>2.0.76</td><td>R06MZR7O (864)</td><td>Tích hợp sát hạn không bao giờ từ chối vì sửa test cũ hay thiếu evidence; snapshot rỗng chờ tới T-45 s; pool dựng song song; <code>scaleAdvice</code>.</td></tr>
+<tr><td>2.0.77</td><td>LSFT6OZA (908)</td><td>Hội đồng ra đời (figures, hidden-tests); brief có SCOPE, SOURCES, MISSING VALUE; oracle báo <code>adapterErrors</code>.</td></tr>
+<tr><td>2.0.78</td><td>SH094ZT4 (951)</td><td>Hội đồng volume cho mọi suite được chấm; PI tra cứu chỉ chờ 6 s; PI điều tra áp từng điều khoản thành bộ lọc; bỏ chuyện trận khỏi prompt.</td></tr>
+<tr><td>2.0.79</td><td>N5HIKL8W (875)</td><td>Bỏ quỹ Mana dự phòng; <code>MANA_EMPTY</code>, <code>MANA_NOTHING</code>, <code>MANA_FACTS_FIRST</code>; <code>MUTATION_WEAK</code> trả về tối đa hai lần.</td></tr>
+<tr><td>2.0.80</td><td>25V904LS (808)</td><td>Merge hỏng: từ T-100 s nộp answers; snapshot chạy test cạnh file đổi, file làm đỏ test giữ bản main.</td></tr>
+<tr><td>2.0.81</td><td>3V7Z77XX (1000), 7BO0DW6S (900)</td><td>deliver không commit cấu hình BTC hay <code>.next*</code>; git output tới 512 MB; reset main khi lỗi.</td></tr>
+<tr><td>2.0.82</td><td>06ETTX09 (876)</td><td>Timestamp chép đúng chính tả của log; test mới đỏ bị bỏ khỏi snapshot; không mở hội đồng hidden-tests khi có PI đang mở.</td></tr>
+<tr><td>2.0.83</td><td>S4W3GI9L (875)</td><td>Lệnh test một file lấy từ <code>package.json</code>; <code>--wip</code> gác merge dở; ticket không deadline có FIRST FULL DELIVER BY mở + 15 phút; hội đồng tuỳ chọn từ 100 điểm.</td></tr>
+<tr><td>2.0.84</td><td>Thu log chậm</td><td>Quét 744 token ngày-giờ trước: corpus đủ trong 1–3 phút, trước PI đầu.</td></tr>
+<tr><td>2.0.85</td><td>Nhiều trận</td><td>Ticket phụ thuộc được merge nhánh của nhau; chuẩn hoá đường dẫn evidence; dev server thăm dò mỗi phút; <b>T-7 (phút 33) không nhận việc mới</b>.</td></tr>
+<tr><td>2.0.86</td><td>R5LS5W8L (948), XP2E4OLL (983)</td><td>Test chạy lại trên build khác phải tự đủ; suite chỉ assert điều tiêu chuẩn nói; stakeholder nhận đề xuất bằng số cụ thể.</td></tr>
+<tr><td>2.0.87</td><td>QDTIFBCI (921, thua PNP 934)</td><td><b>Dữ kiện chéo giữa các ticket</b>; lần chạy test liên quan thành <code>evidence/test.log</code> (PI-19 mất 48 vì thiếu).</td></tr>
+<tr><td>2.0.88</td><td>QDTIFBCI</td><td>Stakeholder bận không chặn worker; PI commit tay được tích hợp; reviewer không đẩy worker về số mặc định của code.</td></tr>
+<tr><td>2.0.89</td><td>TRKNI2RL (952)</td><td>Câu trả lời stakeholder phân loại theo status, không dò chữ; PI nhanh hơn (3:22 → nhanh nhất 1:32).</td></tr>
+<tr><td>2.0.90</td><td>TRKNI2RL, YSYVBAA0</td><td>Suite được chấm có ca "dư điều kiện"; reviewer không FIX vì test đã đỏ trên main trước thay đổi.</td></tr>
+</tbody></table></div>
+</section>
+
+</main>
+</div>
+</body>
+</html>

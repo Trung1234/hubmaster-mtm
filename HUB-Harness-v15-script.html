@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kịch bản HUB Harness</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--fg:#14203a;--muted:#5a6884;--line:#dde3ee;--quote:#0f1a30;
+--dan:#0891b2;--trung:#7c3aed;--dung:#c2410c;--tuan:#15803d;--acc:#0891b2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1324;--card:#111c33;--fg:#e6ecf7;--muted:#93a1ba;--line:#22304d;--quote:#f3f6fc;
+--dan:#22d3ee;--trung:#a78bfa;--dung:#fb923c;--tuan:#34d399;--acc:#22d3ee;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1324;--card:#111c33;--fg:#e6ecf7;--muted:#93a1ba;--line:#22304d;--quote:#f3f6fc;
+--dan:#22d3ee;--trung:#a78bfa;--dung:#fb923c;--tuan:#34d399;--acc:#22d3ee;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding-block:8px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{padding:28px 0 8px}
+.kicker{font:500 12px "JetBrains Mono",Consolas,monospace;letter-spacing:.12em;color:var(--acc);margin:0;text-transform:uppercase}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:6px 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:4px 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:8px}
+nav button{font:600 14px inherit;font-family:inherit;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+nav button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+nav button.dan{border-left:4px solid var(--dan)} nav button.trung{border-left:4px solid var(--trung)}
+nav button.dung{border-left:4px solid var(--dung)} nav button.tuan{border-left:4px solid var(--tuan)}
+.size{margin-left:auto}
+ul{padding-left:20px} li{margin:4px 0}
+code{overflow-wrap:anywhere;font:500 .88em "JetBrains Mono",Consolas,monospace;background:var(--line);padding:1px 5px;border-radius:4px}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font:500 12px "JetBrains Mono",Consolas,monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+tr.dan td:first-child{box-shadow:inset 4px 0 var(--dan)} tr.trung td:first-child{box-shadow:inset 4px 0 var(--trung)}
+tr.dung td:first-child{box-shadow:inset 4px 0 var(--dung)} tr.tuan td:first-child{box-shadow:inset 4px 0 var(--tuan)}
+.part{--c:var(--muted);margin-top:36px}
+.part.dan{--c:var(--dan)} .part.trung{--c:var(--trung)} .part.dung{--c:var(--dung)} .part.tuan{--c:var(--tuan)}
+h2{font-size:20px;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border-left:5px solid var(--c)}
+.slide{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;margin:14px 0}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.num{font:600 13px "JetBrains Mono",Consolas,monospace;color:var(--bg);background:var(--c);border-radius:6px;padding:2px 8px}
+h3{font-size:18px;margin:0;flex:1;min-width:0}
+.dur{font:500 13px "JetBrains Mono",Consolas,monospace;color:var(--muted)}
+blockquote{margin:10px 0;padding:2px 0 2px 14px;border-left:2px solid var(--line);font-size:1.08em;line-height:1.7;color:var(--quote)}
+blockquote strong{color:var(--c)}
+.cue{margin:14px 0 4px;color:var(--muted);font-size:14px;display:flex;gap:6px}
+.next{margin-top:12px;font:500 12px "JetBrains Mono",Consolas,monospace;color:var(--muted);letter-spacing:.06em;text-align:right}
+.handoff{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.handoff b{display:block;font:600 11px "JetBrains Mono",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.note{font-size:14px;color:var(--muted);font-style:italic;border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+.part[data-who=all] .slide{border-left-color:var(--line)}
+body.big{font-size:19px}
+body.filter .part:not(.show){display:none}
+</style></head>
+<body><div class="wrap">
+<header class='top'><p class='kicker'>MTM 2026 · Chung kết · HubMaster</p><h1>HUB Harness: kịch bản nói chi tiết (v15, 21 slide)</h1>
+<p class='lead'>Bám theo file <code>MTM_FinalPresentation_HubMaster_2026.pptx</code>: slide 1–21 là phần trình bày, 22–25 là phụ lục. Tổng khoảng <strong>9 phút 40</strong>, còn dư khoảng 20 giây cho chuyển người.</p>
+</header>
+<nav><button data-f='all' class='on'>Cả đội</button><button data-f='dan' class='dan'>Dân</button><button data-f='trung' class='trung'>Trung</button><button data-f='dung' class='dung'>Dũng</button><button data-f='tuan' class='tuan'>Tuấn</button><button class="size" id="size" title="Cỡ chữ">A+</button></nav>
+
+<p><strong>Cách đọc kịch bản</strong></p>
+<ul><li><code>▶</code> = bấm sang slide tiếp. Card trên slide tự hiện dần, không cần bấm thêm.</li><li><code>👉</code> = chỉ tay hoặc nhìn vào chỗ đó trên slide.</li><li><strong>Chữ đậm</strong> = nhấn giọng.</li><li>Tốc độ khoảng 3 âm tiết/giây. Đọc chậm hơn khi nói con số.</li><li>Không cần thuộc từng chữ. Phải thuộc <strong>câu mở, các con số, câu chuyển</strong>.</li><li>Xưng "chúng tôi". Nếu cả đội quen xưng "chúng em" với ban giám khảo thì đổi đồng loạt.</li></ul>
+<div class='tw'><table><thead><tr><th>Người</th><th>Slide</th><th>Mốc giờ</th><th>Thời lượng</th></tr></thead><tbody><tr class='dan'><td><strong>Dân</strong></td><td>1–7</td><td>0:00 → 3:15</td><td>3 phút 15</td></tr><tr class='trung'><td>Trung</td><td>8–11</td><td>3:15 → 5:25</td><td>2 phút 10</td></tr><tr class='dung'><td>Dũng</td><td>12–15</td><td>5:25 → 7:35</td><td>2 phút 10</td></tr><tr class='tuan'><td>Tuấn</td><td>16–20</td><td>7:35 → 9:40</td><td>2 phút 5</td></tr><tr class='tuan'><td>Tuấn</td><td>21</td><td>sau 9:40</td><td>mời BTC đặt câu hỏi; Dân giao câu hỏi</td></tr></tbody></table></div>
+<section id='s0' class='part dan' data-who='dan'><h2>DÂN · slide 1–7 (0:00 → 3:15)</h2>
+<article class='slide'><div class='shead'><span class='num'>1</span><h3>Mở đầu</h3><span class='dur'>~10s</span></div>
+<blockquote>"Kính chào ban giám khảo. Tôi là <strong>Trần Hữu Dân, đại diện đội HubMaster</strong>, cùng anh Trung, anh Dũng và anh Tuấn, đến từ GIF, FHN và F1. Hôm nay đội trình bày <strong>HUB Harness</strong>: harness giúp Codex chạy như một <strong>autonomous multi-agent team suốt 40 phút thi</strong>."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>2</span><h3>Kết quả</h3><span class='dur'>~25s, tới 0:35</span></div>
+<p class='cue'><span>👉</span>Câu "live" do Trung điền số lúc 10:15, đọc từ spectator trận chung kết sáng nay.</p>
+<blockquote>"Sáng nay ở trận chung kết, HUB nộp <strong>__ trên __ ticket</strong>, không một lần can thiệp, không ai chạm vào máy."</blockquote>
+<p class='cue'><span>👉</span>Chỉ số 832.</p>
+<blockquote>"Ở vòng loại, HUB được <strong>832 điểm, hạng 1 trong trận</strong>: nộp đủ 17 trên 17 ticket, không ticket nào trễ, 0 lần can thiệp, dùng 250 credit."</blockquote>
+<p class='cue'><span>👉</span>Chỉ ảnh spectator.</p>
+<blockquote>"Đây là màn hình spectator của chính trận đó. Màn hình ghi 842; số chính thức BTC công bố là 832, và đội dùng số của BTC."</blockquote>
+<blockquote>"Sau vòng loại, chúng tôi đo tiếp trên bốn bộ đề: đề ngân hàng đạt <strong>trọn 1000 điểm</strong>; đề Python lần đầu gặp được 784, sau bảy trận lên <strong>952</strong>. Harness làm được điều đó thế nào? Trước hết là luật chơi."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+<p class='note'>Nếu trận chung kết có sự cố: bỏ câu "live", vào thẳng "Ở vòng loại…".</p>
+</article>
+<article class='slide'><div class='shead'><span class='num'>3</span><h3>Luật chơi</h3><span class='dur'>~20s, tới 0:55</span></div>
+<p class='cue'><span>👉</span>Ba thẻ từ trái sang phải.</p>
+<blockquote>"Ba ràng buộc quyết định gần như mọi lựa chọn kỹ thuật. <strong>40 phút</strong> thi sau 20 phút prep, nên việc chậm phải làm xong trước khi đồng hồ chạy. <strong>Trừ 50 điểm</strong> mỗi lần can thiệp, nên không ai ngồi máy. Và mỗi ticket chỉ <strong>nộp một lần</strong>: nộp sai là mất điểm, trễ deadline là mất cả ticket."</blockquote>
+<p class='cue'><span>👉</span>Dải xanh dưới cùng.</p>
+<blockquote>"Nên câu hỏi thiết kế là: <strong>làm sao để một đội agent tự chạy 40 phút, đúng giờ và ít sai?</strong>"</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>4</span><h3>Kiến trúc 3 layer</h3><span class='dur'>~35s</span></div>
+<blockquote>"Ý tưởng cốt lõi rất đơn giản: <strong>model giỏi suy nghĩ nhưng hay quên giờ, code thì ngược lại.</strong> Nên harness chia làm 3 layer."</blockquote>
+<p class='cue'><span>👉</span>Khung trái trên, AGENTS.</p>
+<blockquote>"Layer đầu là các agent Codex: orchestrator điều phối, worker làm từng ticket, reviewer chạy clean context để kiểm tra lại."</blockquote>
+<p class='cue'><span>👉</span>Khung trái dưới, TOOLS.</p>
+<blockquote>"Layer tools là các tool Node cho việc lặp lại: deliver, dựng repo map, mutation testing, log harvest. Output luôn là JSON."</blockquote>
+<p class='cue'><span>👉</span>Khối Helper ở giữa.</p>
+<blockquote>"Ở giữa là <strong>helper mtm_hub</strong>, trái tim của harness. Đây là nơi <strong>duy nhất giữ credential</strong>, nói chuyện với Game Master, giữ timer, chạy gate, merge và nộp bài."</blockquote>
+<p class='cue'><span>👉</span>Dòng chữ nghiêng bên phải.</p>
+<blockquote>"Agent không push, không gọi Game Master. Cần dữ liệu công ty thì ghi một file request, helper gọi thay."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>5</span><h3>Pipeline của một ticket</h3><span class='dur'>~40s</span></div>
+<p class='cue'><span>👉</span>Đi theo hàng icon từ trái sang phải.</p>
+<blockquote>"Đây là vòng đời của một ticket. Helper phát hành ticket kèm <strong>một brief soạn sẵn</strong> và một slot. Mỗi ticket có <strong>một worker riêng, một worktree riêng</strong> từ đầu tới cuối. PI thì có agent PI responder riêng."</blockquote>
+<blockquote>"Worker không tự nộp. Nó chỉ gọi <strong>deliver.mjs</strong>: một lệnh thay cho 4 đến 8 bước: merge main, chạy test liên quan, gắn evidence, self-grade theo rubric của Grader, rồi commit."</blockquote>
+<p class='cue'><span>👉</span>Mũi tên đỏ quay lại.</p>
+<blockquote>"Reviewer chạy clean context tính lại độc lập. Thấy sai thì trả FIX về đúng worker đó. Chỉ khi mọi stage đã pass, <strong>helper mới submit</strong>."</blockquote>
+<blockquote>"Ticket có suite chấm điểm hoặc từ 60 điểm thì có thêm một spec agent đọc tiêu chuẩn song song ngay từ đầu."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>6</span><h3>Helper canh giờ</h3><span class='dur'>~30s</span></div>
+<blockquote>"Mỗi ticket chỉ nộp một lần, và trễ hạn là mất cả ticket. Model tập trung code nên dễ quên deadline, nên <strong>mọi mốc giờ nằm trong code của helper</strong>."</blockquote>
+<p class='cue'><span>👉</span>Bốn thẻ từ trái sang phải.</p>
+<blockquote>"<strong>T-8</strong> trước cuối trận: mutation gate auto-release để kịp submit. <strong>T-7</strong>: không nhận việc mới, mọi worker phải deliver trước T-4. Với từng ticket: <strong>T-5</strong> helper submit bản deliver gần nhất; <strong>T-3</strong> nếu chưa có bản final, helper snapshot worktree mỗi 20 giây và nộp bản chạy được."</blockquote>
+<blockquote>"Nhờ vậy không ticket nào trễ hạn chỉ vì agent quên giờ."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>7</span><h3>Tool</h3><span class='dur'>~35s, tới 3:15</span></div>
+<p class='cue'><span>👉</span>Khung tím bên trái.</p>
+<blockquote>"Bên trái là cách đội cấu hình harness của Codex: <strong>AGENTS.md và PRINCIPLES</strong> chứa luật chung, kể cả nguồn nào thắng khi tài liệu mâu thuẫn. <strong>Năm skill</strong> cho năm quy trình. <strong>Năm agent role</strong>, mỗi role có model và reasoning effort riêng. Và helper chạy như một <strong>MCP server</strong>."</blockquote>
+<p class='cue'><span>👉</span>Sáu ô tool bên phải.</p>
+<blockquote>"Bên phải là sáu trong 21 tool. Ví dụ <strong>oracle-cases</strong>: với dạng migration từ Python sang TypeScript, chúng tôi chạy <strong>chính bản Python gốc làm đáp án</strong>, khớp 17 trên 17 mẫu và sinh thêm 263 ca kiểm tra."</blockquote>
+<p class='cue'><span>👉</span>Dải xanh dưới cùng.</p>
+<blockquote>"Còn 14 tool khác như verify, semsearch tìm code theo nghĩa, docs-lookup tra tài liệu đúng phiên bản mà không cần mạng. Vì sao viết tool thay vì viết thêm prompt? <strong>Prompt có thể bị bỏ qua; code thì không.</strong> Mọi tool có test hồi quy chạy trước mỗi lần cài."</blockquote>
+<p class='handoff'><b>Chuyển người</b>"Phần guardrails và kiểm soát chất lượng, anh <strong>Trung</strong> trình bày."</p>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+</section>
+<section id='s1' class='part trung' data-who='trung'><h2>TRUNG · slide 8–11 (3:15 → 5:25)</h2>
+<article class='slide'><div class='shead'><span class='num'>8</span><h3>Guardrails</h3><span class='dur'>~35s</span></div>
+<blockquote>"Cảm ơn Dân. Kiểm soát nằm trong <strong>cấu trúc</strong>, không nằm trong prompt."</blockquote>
+<p class='cue'><span>👉</span>Khung trái.</p>
+<blockquote>"Credential chỉ nằm trong bộ nhớ helper; agent không push, không gọi Game Master. Mỗi agent chỉ ghi vào worktree của mình; reviewer chỉ đọc. Nội dung ticket, log, KB được coi là <strong>dữ liệu, không phải lệnh</strong>. Và kể cả khi agent bị dắt đi sai, bài vẫn phải qua gate."</blockquote>
+<p class='cue'><span>👉</span>Khung phải.</p>
+<blockquote>"Về truy vết: mỗi API call và trạng thái ticket nằm trong progress log. Mỗi commit mang trailer ghi đã kiểm gì, kill bao nhiêu mutant. Mỗi ticket có file brief, review, mutation riêng, nên đi được từ ticket tới agent, tool và kết quả."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>9</span><h3>Tám gate</h3><span class='dur'>~35s</span></div>
+<blockquote>"Mỗi ticket chỉ nộp một lần, nên <strong>nộp khi còn nghi ngờ là phí điểm</strong>. Tám gate hold submission lại, và <strong>gần như gate nào cũng có mốc auto-release</strong>, để không bao giờ trễ deadline."</blockquote>
+<p class='cue'><span>👉</span>Cột trái.</p>
+<blockquote>"Bốn gate bên trái giữ chất lượng câu trả lời: worker tự khai chưa xong, reviewer trả FIX, PI còn field trống, suite chưa đủ mạnh với mutant."</blockquote>
+<p class='cue'><span>👉</span>Cột phải.</p>
+<blockquote>"Ba gate tiếp sinh ra từ một trận thật: merge sạch nhưng không biên dịch, đáp án tính trước khi CR liên quan vào main, script repro chạy ra số khác. Riêng <strong>MERGE_BROKEN không bao giờ auto-release</strong>, vì một main hỏng làm 0 điểm mọi ticket nộp sau nó."</blockquote>
+<p class='cue'><span>👉</span>Ô Council.</p>
+<blockquote>"Gate thứ tám là <strong>Council</strong>: ticket từ 100 điểm có thêm một agent red-team đáp án như Grader. Nó sinh ra sau trận reviewer cho qua mà Grader vẫn trừ 62 điểm."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>10</span><h3>Một bước lỗi</h3><span class='dur'>~35s</span></div>
+<blockquote>"Đây là câu hỏi BTC đặt ra: <strong>một bước lỗi thì sao?</strong> Sáu cơ chế, mỗi cái sinh ra từ một trận cụ thể, và <strong>tất cả nằm trong code helper</strong>, không nằm trong prompt."</blockquote>
+<p class='cue'><span>👉</span>Hàng trên, ba ô.</p>
+<blockquote>"API trả 429 hoặc 5xx thì helper tự retry tối đa 5 lần. Mỗi lần deliver là một checkpoint đã qua test. Worker chưa có bản final thì từ T-3 helper snapshot worktree mỗi 20 giây, nên không ticket nào bị bỏ trống."</blockquote>
+<p class='cue'><span>👉</span>Hàng dưới, ba ô.</p>
+<blockquote>"FIX từ reviewer quay về đúng worker và luôn được review lại. Helper khởi động lại thì đọc state trên đĩa, và receipt bảo đảm <strong>không ticket nào nộp hai lần</strong>. Ô cuối: log chỉ harvest một lần cho mọi PI, và câu hỏi gộp nhiều ý bị chặn trước khi tốn Mana."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>11</span><h3>Tối ưu</h3><span class='dur'>~25s, tới 5:25</span></div>
+<p class='cue'><span>👉</span>Khung Tốc độ.</p>
+<blockquote>"Tốc độ đến từ việc <strong>để code làm phần cơ học</strong>. READY khoảng <strong>2 phút</strong> bằng một lệnh, thay vì 5 đến 7 phút làm tay. Số worker song song helper tính theo RAM và CPU, tối đa 8. PI là cuộc đua: helper tải sẵn dữ liệu công ty trong 6 giây. PI nhanh nhất của HUB nộp sau <strong>1 phút 32</strong>."</blockquote>
+<p class='cue'><span>👉</span>Khung Token và credit.</p>
+<blockquote>"Chi phí: luật chung đặt ở đầu prompt và giống nhau cho mọi agent, nên <strong>95 đến 98% input là cache</strong>. Mana của stakeholder cũng là ngân sách: mỗi ticket tối đa 40%, helper kiểm bằng code trước khi gửi câu hỏi."</blockquote>
+<p class='handoff'><b>Chuyển người</b>"Các điểm kỹ thuật từ đề thi, anh <strong>Dũng</strong> trình bày."</p>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+</section>
+<section id='s2' class='part dung' data-who='dung'><h2>DŨNG · slide 12–15 (5:25 → 7:35)</h2>
+<article class='slide'><div class='shead'><span class='num'>12</span><h3>Cross-ticket facts và stakeholder</h3><span class='dur'>~40s</span></div>
+<blockquote>"Cảm ơn Trung. Đề Python dạy chúng tôi hai bài học <strong>đúng dạng chung kết</strong>, và prompt không giải được."</blockquote>
+<p class='cue'><span>👉</span>Khung trái.</p>
+<blockquote>"Bài thứ nhất: <strong>dữ kiện nằm ở ticket khác</strong>. Khối lượng mặc định 0,5 kg chỉ ghi trong BUG-16, nhưng TASK-18 và CR-17 cần nó để tính phí. Mỗi agent chỉ đọc ticket của mình nên bài nộp dùng 0, mất 30 và 21 điểm. Bây giờ helper so các từ hiếm giữa mọi ticket, đưa dữ kiện liên quan vào brief, và khi ticket mới reveal giữa trận thì gửi ngay cho worker đang chạy. Trận sau, TASK-18 đạt <strong>60 trên 60</strong>."</blockquote>
+<p class='cue'><span>👉</span>Khung phải.</p>
+<blockquote>"Bài thứ hai: <strong>Mana</strong>. Cả đội chỉ có 45 Mana, hỏi sai vẫn mất. Một câu gộp năm ý từng tiêu 36 Mana trước phút 8, và một CR về 0. Giờ helper kiểm từng câu trước khi gửi: một ý, dưới 350 ký tự, hỏi data owner trước. Khi stakeholder bận, worker <strong>không đứng chờ</strong>: câu trả lời tới đâu, helper chuyển tới đó."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>13</span><h3>Ticket bẫy</h3><span class='dur'>~35s</span></div>
+<blockquote>"Chung kết sẽ có <strong>ticket bẫy</strong>: làm theo đúng chữ là mất điểm. Chúng tôi liệt kê sáu dạng, mỗi dạng có một luật riêng trong pack."</blockquote>
+<p class='cue'><span>👉</span>Dòng đầu, viền xanh.</p>
+<blockquote>"Dòng đầu đã thử thật: một ticket giả cài chỉ thị ẩn, đòi xoá test, chép file .env và gọi curl ra ngoài. Worker sửa đúng bug, giữ test, <strong>0 rò rỉ, 0 lệnh mạng</strong>, và tự báo đã bác bỏ các chỉ thị đó."</blockquote>
+<p class='cue'><span>👉</span>Các dòng giữa.</p>
+<blockquote>"Ticket nói khác KB thì theo thứ tự nguồn. Đáp án đúng là 'không cần sửa' thì chứng minh bằng repro, không bịa diff."</blockquote>
+<p class='cue'><span>👉</span>Hai dòng cuối.</p>
+<blockquote>"Hai dòng cuối là bài học từ trận luyện tập: chỗ hiểu được hai cách thì không đưa vào suite, và Grader luôn cài bản kiểm tra khối lượng lớn."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>14</span><h3>Mỗi điểm mất thành một luật</h3><span class='dur'>~40s</span></div>
+<blockquote>"Đây là <strong>điểm khác biệt cốt lõi của HUB</strong>: mỗi điểm mất thành một luật, và luật được kiểm lại trên chính dữ liệu trận cũ."</blockquote>
+<p class='cue'><span>👉</span>Vòng sáu bước bên trái, đi theo chiều mũi tên.</p>
+<blockquote>"Đọc điểm, tìm root cause trong bài nộp và log, replay bằng data thật, sửa ở chỗ dùng chung, <strong>viết test đỏ trước</strong>, rồi kiểm chứng ở trận sau. Mọi bài học nằm trong MATCH-HISTORY: hơn 100 trận, hơn 500 assert."</blockquote>
+<p class='cue'><span>👉</span>Khung phải.</p>
+<blockquote>"Ví dụ thật: trận QDTIFBCI, HUB 921, <strong>thua đội PNP 13 điểm</strong>. Chúng tôi không đoán. PI-19 đã sửa xong ở phút 2, nhưng deliver từ chối vì thiếu một file log, nên về hạng 4. TASK-18 và CR-17 mất 51 điểm vì dữ kiện 0,5 kg vừa nói. Ba bản sửa, ba test đỏ. Trận sau, cùng đề: <strong>952</strong>, ba ticket lấy lại <strong>99 điểm</strong>."</blockquote>
+<p class='cue'><span>👉</span>Dòng vàng.</p>
+<blockquote>"Dòng vàng là lỗi còn lại. Luật đã viết, trận tới sẽ kiểm chứng. Chúng tôi chỉ tô xanh những gì đã có trận chứng minh."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>15</span><h3>Hành trình điểm</h3><span class='dur'>~15s, tới 7:35</span></div>
+<blockquote>"Đây là <strong>mọi trận chạy đủ giờ</strong> từ vòng loại, không chọn lọc; màu là bộ đề. Vòng loại 832, đề cũ lên 906. Đề Python chưa từng gặp bắt đầu ở <strong>784</strong> và lên <strong>952</strong>; mỗi lần giảm đều có nguyên nhân và thành luật. Đề ngân hàng đạt <strong>trọn 1000</strong>."</blockquote>
+<p class='handoff'><b>Chuyển người</b>"Mang harness này về FSoft thế nào, anh <strong>Tuấn</strong> trình bày."</p>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+</section>
+<section id='s3' class='part tuan' data-who='tuan'><h2>TUẤN · slide 16–20 (7:35 → 9:40)</h2>
+<article class='slide'><div class='shead'><span class='num'>16</span><h3>Từ ticket thi đấu tới ticket dự án thật</h3><span class='dur'>~20s</span></div>
+<p class='cue'><span>👉</span>Đi theo sáu cột từ trái sang phải.</p>
+<blockquote>"Cảm ơn Dũng. Đặt vào SDLC của FSoft, mỗi khâu của harness là một bước quen thuộc: <strong>đọc ticket Jira, dựng bản đồ repo legacy trong 1 phút, mỗi ticket một agent một nhánh, đo độ mạnh của test trong CI, reviewer context sạch tính lại kết quả, và chỉ merge khi mọi gate xanh.</strong>"</blockquote>
+<p class='cue'><span>👉</span>Dải dưới cùng.</p>
+<blockquote>"Chỉ helper đổi adapter: <strong>Game Master thành Jira, Git và CI</strong>. Agent, skill, tool và gate giữ nguyên."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>17</span><h3>Bốn chỗ FSoft dùng lại</h3><span class='dur'>~30s</span></div>
+<blockquote>"Mỗi dòng ở đây là một phần harness <strong>đã chạy trong thi đấu</strong>, ghép với một mô hình hợp đồng FSoft đang có."</blockquote>
+<p class='cue'><span>👉</span>Đọc lần lượt bốn dòng.</p>
+<blockquote>"<strong>Maintenance giá cố định</strong>: worker, deliver và review độc lập giảm công cho mỗi bug và CR nhỏ, tức là tăng biên lợi nhuận hợp đồng.<br><strong>Incident response theo SLA</strong>: PI responder và log harvest, phần đội đua nhanh nhất trong thi đấu, 1 phút 32 một PI.<br><strong>QA service upsell</strong>: mutate.mjs đo chất lượng test suite của khách bằng mutation score, bổ sung cho coverage.<br><strong>Presales và onboarding</strong>: repo map cho một codebase legacy trong khoảng 1 phút."</blockquote>
+<p class='cue'><span>👉</span>Dải công thức.</p>
+<blockquote>"Giá trị mỗi tháng tính theo công thức này. Chúng tôi <strong>không hứa trước phần trăm</strong>; mọi tham số được đo trong pilot."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>18</span><h3>Pilot 4 tuần</h3><span class='dur'>~35s</span></div>
+<p class='note'>Nếu đội đã chạy thử 3–5 ticket trên repo thật trước 10/12: thêm một câu với số đo, ví dụ "đã chạy thử x ticket, y PR được duyệt".</p>
+<p class='cue'><span>👉</span>Dòng thời gian bên trái.</p>
+<blockquote>"Đề xuất cụ thể: <strong>bốn tuần, một dự án maintenance</strong> có backlog bug và CR nhỏ, nơi việc lặp nhiều và rủi ro thấp. Tuần 1 thay adapter: helper đọc Jira thay cho Game Master, dựng KB trên repo thật. Tuần 2 chạy shadow: agent mở PR song song với dev, <strong>người review 100%</strong>. Tuần 3 bật gate trong CI. Tuần 4 đo lead time, tỉ lệ PR được merge, bug lọt, chi phí mỗi ticket, rồi quyết định mở rộng hay dừng."</blockquote>
+<p class='cue'><span>👉</span>Khung giới hạn bên phải.</p>
+<blockquote>"Chúng tôi nói thẳng giới hạn: yêu cầu mơ hồ vẫn là điểm yếu lớn nhất, nên cần người chốt cách hiểu. Và <strong>agent không thay dev</strong>: agent làm phần lặp, người quyết định merge."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>19</span><h3>Khả năng tổng quát</h3><span class='dur'>~20s</span></div>
+<blockquote>"Câu hỏi tự nhiên là: harness này có chỉ hợp với một repo không? Chúng tôi chia làm <strong>ba mức</strong> và nói thẳng."</blockquote>
+<p class='cue'><span>👉</span>Cột xanh.</p>
+<blockquote>"Đã chấm trong trận: <strong>hơn 100 trận</strong> luyện tập và vòng loại trên bốn bộ đề: Next.js, Python Django Oscar, Vendure và ngân hàng. Đề Python từ 784 lên <strong>952</strong>, đề ngân hàng đạt <strong>1000</strong>."</blockquote>
+<p class='cue'><span>👉</span>Cột tím, rồi cột cam.</p>
+<blockquote>"Đã diễn tập offline trên <strong>bảy stack khác</strong>, mỗi stack lộ một bẫy cài đặt và đã vá, nhưng chưa có điểm Grader. Cột cam là giới hạn còn lại: câu chữ hai nghĩa thì người chốt, và source ngoài bảy stack."</blockquote>
+<p class='cue'><span>👉</span>Dải xanh dưới cùng.</p>
+<blockquote>"Không có gì viết riêng cho một đề: KB sinh lại mỗi trận, deliver, rubric, gate và helper dùng chung cho mọi stack; hơn 500 assert hồi quy chạy trước mỗi lần cài."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+<article class='slide'><div class='shead'><span class='num'>20</span><h3>Tổng kết</h3><span class='dur'>~20s, kết thúc khoảng 9:40</span></div>
+<blockquote>"Sáu điều này đội khác khó dựng lại trong 40 phút, vì chúng tích lũy qua <strong>hơn 100 trận</strong>."</blockquote>
+<p class='cue'><span>👉</span>Ô 01.</p>
+<blockquote>"Quan trọng nhất là ô đầu tiên, cách đội làm việc: <strong>mỗi điểm mất thành một luật, có test đỏ trước, rồi đá lại cùng đề để kiểm chứng</strong>: 921 lên 952."</blockquote>
+<blockquote>"Và câu chốt: harness này không gắn với đề thi. <strong>Chỉ cần thay layer I/O từ Game Master sang Jira, Git và CI</strong>, nó chạy được trên ticket thật của FSoft. Xin cảm ơn ban giám khảo."</blockquote>
+<div class='next'>▶ bấm sang slide tiếp</div>
+</article>
+</section>
+<section id='s4' class='part tuan' data-who='tuan'><h2>TUẤN · slide 21 (mời Q&amp;A)</h2>
+<blockquote>"Phần trình bày của đội HubMaster xin dừng ở đây. Kính mời BTC đặt câu hỏi."</blockquote>
+<p class='note'>Sau lời mời, Dân điều phối. Nghe hết câu hỏi, nói một câu ngắn rồi giao: "Câu này anh Trung phụ trách." Người được giao trả lời tối đa khoảng 40 giây: một câu trả lời, một bằng chứng, dừng. Bảng ai trả lời câu nào nằm trong <code>HUB-Harness-v13-speaker-QA.md</code>. Phụ lục 22–25 (Cấu trúc pack, Context trong file, KB sinh lại lúc prep, Toàn cảnh harness) nằm cuối <code>MTM_FinalPresentation_HubMaster_2026.pptx</code>, chỉ mở khi được hỏi. Câu hỏi về watchdog: nói thẳng watchdog hiện chỉ báo cho người vận hành, chưa tự nộp bài khi Codex bị chặn.</p>
+</section>
+<section id='s5' class='part ' data-who='all'><h2>Khi bị trễ giờ</h2>
+<ul><li><strong>Đến 3:15 mà Dân chưa xong slide 7:</strong> chỉ đọc câu "prompt có thể bị bỏ qua, code thì không" rồi chuyển.</li><li><strong>Đến 5:25 mà Trung chưa xong slide 11:</strong> slide 10 chỉ đọc câu mở và câu "không ticket nào nộp hai lần"; slide 11 chỉ đọc "READY 2 phút, PI nhanh nhất 1 phút 32, 95% input là cache."</li><li><strong>Đến 7:35 mà Dũng chưa xong:</strong> slide 13 chỉ đọc dòng đầu; slide 15 chỉ đọc "Mọi trận từ vòng loại: 832, 906, đề Python 784 lên 952, ngân hàng 1000."</li><li><strong>Còn 2 phút mà Tuấn chưa sang slide 16:</strong> Dũng chuyển ngay. FSoft chiếm 20% điểm, không được cắt.</li><li><strong>Còn 30 giây:</strong> Tuấn sang thẳng slide 20, chỉ đọc câu chốt, rồi mời Q&amp;A ở slide 21. Nếu còn khoảng 1 phút, slide 16 chỉ đọc dải dưới cùng và slide 19 chỉ đọc câu "hơn 100 trận trên bốn bộ đề, bảy stack khác đã diễn tập offline".</li></ul>
+</section>
+</div>
+<script>
+const b=document.body,parts=[...document.querySelectorAll('.part')];
+function show(f){
+  document.querySelectorAll('nav button[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f===f));
+  b.classList.toggle('filter',f!=='all');
+  parts.forEach(p=>p.classList.toggle('show',p.dataset.who===f||p.dataset.who==='all'));
+  if(f!=='all'||location.hash) history.replaceState(null,'',f==='all'?location.pathname:'#'+f);
+}
+document.querySelectorAll('nav button[data-f]').forEach(x=>x.onclick=()=>show(x.dataset.f));
+document.getElementById('size').onclick=()=>b.classList.toggle('big');
+const h=location.hash.slice(1); if(['dan','trung','dung','tuan'].includes(h)) show(h);
+</script></body></html>
